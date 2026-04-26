@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A History of Britain — Life in the UK</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0e0e0f;color:#e8e6e0;overflow-x:hidden;line-height:1.6}
+
+/* ── VARIABLES ─────────────────────────────────────────────────────── */
+:root{
+  --gold:#c9a84c;--gold-light:#e8cc7a;--gold-dim:rgba(201,168,76,.18);
+  --ink:#0e0e0f;--paper:#f5f0e8;
+  --c1:#b5451b;--c2:#1b4b8a;--c3:#2d7a3a;--c4:#7b1fa2;--c5:#c62828;
+  --c6:#e65100;--c7:#00695c;--c8:#37474f;
+  --radius:14px;
+  --shadow:0 4px 24px rgba(0,0,0,.5);
+}
+
+/* ── SCROLLBAR ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#111}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ── NAV ───────────────────────────────────────────────────────────── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:rgba(14,14,15,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,168,76,.25);
+  display:flex;align-items:center;padding:0 16px;height:46px;
+  overflow-x:auto;gap:4px;white-space:nowrap;
+}
+#nav::-webkit-scrollbar{display:none}
+#nav a{
+  color:rgba(232,230,224,.55);text-decoration:none;font-size:.7rem;
+  font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 10px;border-radius:6px;transition:all .2s;flex-shrink:0;
+}
+#nav a:hover,#nav a.active{color:var(--gold);background:var(--gold-dim)}
+
+/* ── HERO ───────────────────────────────────────────────────────────── */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:80px 24px 60px;
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 120% 80% at 50% 30%,#1a1208 0%,#0e0e0f 70%);
+}
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-crown{font-size:4.5rem;margin-bottom:20px;display:block;animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+#hero h1{
+  font-size:clamp(2.2rem,6vw,4.5rem);font-weight:900;letter-spacing:-.03em;
+  background:linear-gradient(160deg,#e8cc7a 0%,var(--gold) 40%,#a07830 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:14px;line-height:1.1;
+}
+#hero .subtitle{font-size:1.05rem;color:rgba(232,230,224,.55);max-width:560px;line-height:1.7;margin-bottom:36px}
+
+/* Era pill nav in hero */
+.era-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:800px}
+.era-pill{
+  padding:7px 16px;border-radius:20px;font-size:.75rem;font-weight:700;
+  letter-spacing:.05em;text-decoration:none;transition:all .2s;
+  border:1px solid;
+}
+.era-pill:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+
+/* ── DYNASTY RIVER ─────────────────────────────────────────────────── */
+#dynasty{padding:60px 20px;background:#0a0a0a;overflow-x:auto}
+#dynasty h2{text-align:center;color:var(--gold);font-size:1rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:32px}
+.river{
+  display:flex;align-items:center;min-width:900px;max-width:1100px;
+  margin:0 auto;gap:0;position:relative;
+}
+.river::before{content:'';position:absolute;top:50%;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:translateY(-50%);z-index:0}
+.dynasty-block{
+  flex:1;text-align:center;position:relative;z-index:1;padding:0 4px;
+}
+.dynasty-dot{
+  width:14px;height:14px;border-radius:50%;margin:0 auto 8px;
+  border:2px solid;transition:transform .2s;
+}
+.dynasty-block:hover .dynasty-dot{transform:scale(1.4)}
+.dynasty-name{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.dynasty-years{font-size:.58rem;opacity:.45;margin-top:2px}
+
+/* ── ERA SECTIONS ──────────────────────────────────────────────────── */
+.era{padding:80px 24px;position:relative}
+.era-inner{max-width:1080px;margin:0 auto}
+
+/* Era stripe at top */
+.era::before{
+  content:'';display:block;position:absolute;top:0;left:0;right:0;height:3px;
+}
+
+/* Era label */
+.era-label{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:6px 16px;border-radius:20px;
+  font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:16px;border:1px solid;
+}
+.era h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-.02em;
+  color:white;margin-bottom:10px;line-height:1.1}
+.era-period{font-size:.9rem;opacity:.45;margin-bottom:28px;font-style:italic}
+.era-lede{font-size:1rem;color:rgba(232,230,224,.65);max-width:760px;line-height:1.75;margin-bottom:40px}
+
+/* ── RULER CARDS ────────────────────────────────────────────────────── */
+.rulers{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-bottom:36px}
+.rc{
+  border-radius:var(--radius);overflow:hidden;
+  background:#161617;border:1px solid rgba(255,255,255,.07);
+  transition:transform .2s,box-shadow .2s;
+}
+.rc:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(0,0,0,.5)}
+.rc-stripe{height:6px}
+.rc-body{padding:22px 20px}
+.rc-icon{font-size:2.4rem;margin-bottom:12px;display:block}
+.rc-name{font-size:1rem;font-weight:800;color:#fff;margin-bottom:3px}
+.rc-dates{font-size:.72rem;opacity:.45;margin-bottom:6px}
+.rc-role{font-size:.78rem;font-weight:700;margin-bottom:14px}
+.rc-facts{list-style:none}
+.rc-facts li{
+  font-size:.8rem;color:rgba(232,230,224,.72);line-height:1.55;
+  padding:6px 0 6px 16px;border-top:1px solid rgba(255,255,255,.05);
+  position:relative;
+}
+.rc-facts li::before{content:'›';position:absolute;left:0;opacity:.4;font-weight:700}
+.rc-facts li strong{color:#fff}
+.badge-test{
+  display:inline-block;background:var(--gold);color:#000;
+  font-size:.6rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 6px;border-radius:4px;margin-left:5px;vertical-align:middle;
+}
+
+/* ── TIMELINE ───────────────────────────────────────────────────────── */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:'';position:absolute;left:6px;top:6px;bottom:0;
+  width:2px;background:rgba(201,168,76,.2);border-radius:1px}
+.tl-item{position:relative;padding:0 0 32px 24px}
+.tl-dot{
+  position:absolute;left:-22px;top:6px;width:16px;height:16px;
+  border-radius:50%;border:3px solid;background:#0e0e0f;z-index:1;
+}
+.tl-year{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  opacity:.5;margin-bottom:5px}
+.tl-title{font-size:1rem;font-weight:800;color:#fff;margin-bottom:8px;line-height:1.3}
+.tl-desc{font-size:.84rem;color:rgba(232,230,224,.7);line-height:1.65}
+.tl-callout{
+  margin-top:10px;padding:10px 14px;border-radius:8px;
+  font-size:.8rem;font-weight:600;line-height:1.5;
+}
+
+/* ── STAT BOXES ─────────────────────────────────────────────────────── */
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0}
+.stat{
+  flex:1 1 160px;border-radius:12px;padding:18px;
+  background:#161617;border:1px solid rgba(255,255,255,.07);text-align:center;
+}
+.stat-val{font-size:2rem;font-weight:900;line-height:1;margin-bottom:6px}
+.stat-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.5}
+.stat-note{font-size:.74rem;color:rgba(232,230,224,.55);margin-top:5px;line-height:1.4}
+
+/* ── BATTLES GRID ───────────────────────────────────────────────────── */
+.battles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:28px 0}
+.battle{
+  border-radius:12px;padding:20px;
+  background:#161617;border:1px solid rgba(255,255,255,.07);
+}
+.battle-yr{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.45;margin-bottom:6px}
+.battle-name{font-size:1rem;font-weight:800;color:#fff;margin-bottom:10px}
+.battle-desc{font-size:.82rem;color:rgba(232,230,224,.7);line-height:1.6}
+.battle-tag{
+  display:inline-block;margin-top:10px;padding:4px 10px;border-radius:20px;
+  font-size:.72rem;font-weight:700;
+}
+
+/* ── CALLOUT BLOCKS ─────────────────────────────────────────────────── */
+.callout{
+  border-radius:12px;padding:20px 24px;margin:24px 0;
+  display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;
+}
+.callout-icon{font-size:1.6rem;line-height:1}
+.callout-title{font-weight:800;font-size:.95rem;margin-bottom:7px}
+.callout-body{font-size:.85rem;color:rgba(232,230,224,.75);line-height:1.65}
+.callout-body strong{color:#fff}
+.ca-gold{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3)}
+.ca-gold .callout-title{color:var(--gold-light)}
+.ca-red{background:rgba(198,40,40,.1);border:1px solid rgba(198,40,40,.3)}
+.ca-red .callout-title{color:#ef9a9a}
+.ca-blue{background:rgba(27,75,138,.15);border:1px solid rgba(27,75,138,.4)}
+.ca-blue .callout-title{color:#90caf9}
+.ca-green{background:rgba(45,122,58,.12);border:1px solid rgba(45,122,58,.35)}
+.ca-green .callout-title{color:#a5d6a7}
+
+/* ── VS PANEL ───────────────────────────────────────────────────────── */
+.vs-panel{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:24px 0}
+.vs-side{border-radius:12px;padding:18px;background:#161617;border:1px solid rgba(255,255,255,.07)}
+.vs-side .vs-label{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.5;margin-bottom:8px}
+.vs-side .vs-name{font-size:1rem;font-weight:800;color:#fff;margin-bottom:8px}
+.vs-side .vs-detail{font-size:.82rem;color:rgba(232,230,224,.7);line-height:1.55}
+.vs-divider{font-size:1.5rem;font-weight:900;color:var(--gold);opacity:.6;text-align:center}
+@media(max-width:600px){.vs-panel{grid-template-columns:1fr;}.vs-divider{display:none}}
+
+/* ── INVENTION CARDS ────────────────────────────────────────────────── */
+.inventions{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:24px 0}
+.inv{
+  border-radius:12px;padding:18px 16px;text-align:center;
+  background:#161617;border:1px solid rgba(255,255,255,.07);
+  transition:transform .2s;
+}
+.inv:hover{transform:translateY(-3px)}
+.inv-icon{font-size:2rem;margin-bottom:10px;display:block}
+.inv-item{font-size:.88rem;font-weight:800;color:#fff;margin-bottom:4px}
+.inv-who{font-size:.75rem;color:rgba(232,230,224,.55);margin-bottom:6px}
+.inv-yr{font-size:.7rem;font-weight:700}
+
+/* ── REFERENCE TABLE ────────────────────────────────────────────────── */
+.ref-table{width:100%;border-collapse:collapse;background:#161617;border-radius:12px;overflow:hidden}
+.ref-table th{
+  padding:12px 16px;font-size:.72rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.06em;background:rgba(201,168,76,.12);color:var(--gold);text-align:left;
+}
+.ref-table td{
+  padding:11px 16px;font-size:.83rem;border-bottom:1px solid rgba(255,255,255,.05);
+  vertical-align:top;
+}
+.ref-table td.rn{font-weight:800;color:#fff}
+.ref-table td.rp{font-size:.75rem;opacity:.45}
+.ref-table tr:last-child td{border-bottom:none}
+.ref-table tr:hover td{background:rgba(255,255,255,.025)}
+
+/* ── QUOTE BLOCK ────────────────────────────────────────────────────── */
+.pull-quote{
+  border-left:3px solid var(--gold);margin:28px 0;
+  padding:16px 24px;background:rgba(201,168,76,.06);border-radius:0 10px 10px 0;
+}
+.pull-quote p{font-size:1.05rem;font-style:italic;color:rgba(232,230,224,.8);line-height:1.7;margin-bottom:8px}
+.pull-quote cite{font-size:.78rem;opacity:.5;font-style:normal;font-weight:700}
+
+/* ── PEOPLE ROW ─────────────────────────────────────────────────────── */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:24px 0}
+.person{
+  border-radius:12px;padding:18px;
+  background:#161617;border:1px solid rgba(255,255,255,.07);
+}
+.person-em{font-size:2rem;margin-bottom:10px;display:block}
+.person-nm{font-size:.92rem;font-weight:800;color:#fff;margin-bottom:3px}
+.person-yr{font-size:.7rem;opacity:.4;margin-bottom:8px}
+.person-tx{font-size:.8rem;color:rgba(232,230,224,.68);line-height:1.55}
+
+/* ── COLOUR HELPERS ─────────────────────────────────────────────────── */
+.c-gold{color:var(--gold-light)}.c-red{color:#ef9a9a}.c-blue{color:#90caf9}
+.c-green{color:#a5d6a7}.c-purple{color:#ce93d8}.c-orange{color:#ffcc80}
+.c-teal{color:#80cbc4}.c-amber{color:#ffe082}
+
+/* Per-era accent */
+.era-stone  .era-label,.era-stone  .era::before,.era-stone  .tl-dot{border-color:#a07040;color:#c8a060;background-color:rgba(160,112,64,.18)}
+.era-roman  {--ac:#c62828}.era-medieval{--ac:#1565c0}.era-tudor{--ac:#ad1457}
+.era-stuart {--ac:#6a1b9a}.era-georgian{--ac:#2e7d32}.era-victorian{--ac:#e65100}
+.era-ww     {--ac:#37474f}.era-modern  {--ac:#0277bd}
+
+.era-roman .era-label{background:rgba(198,40,40,.18);border-color:rgba(198,40,40,.4);color:#ef9a9a}
+.era-medieval .era-label{background:rgba(21,101,192,.18);border-color:rgba(21,101,192,.4);color:#90caf9}
+.era-tudor .era-label{background:rgba(173,20,87,.18);border-color:rgba(173,20,87,.4);color:#f48fb1}
+.era-stuart .era-label{background:rgba(106,27,154,.18);border-color:rgba(106,27,154,.4);color:#ce93d8}
+.era-georgian .era-label{background:rgba(46,125,50,.18);border-color:rgba(46,125,50,.4);color:#a5d6a7}
+.era-victorian .era-label{background:rgba(230,81,0,.18);border-color:rgba(230,81,0,.4);color:#ffcc80}
+.era-ww .era-label{background:rgba(55,71,79,.3);border-color:rgba(55,71,79,.6);color:#b0bec5}
+.era-modern .era-label{background:rgba(2,119,189,.18);border-color:rgba(2,119,189,.4);color:#81d4fa}
+
+.era-roman  ::before{background:linear-gradient(90deg,#c62828,#b71c1c)}
+.era-medieval::before{background:linear-gradient(90deg,#1565c0,#0d47a1)}
+.era-tudor  ::before{background:linear-gradient(90deg,#ad1457,#880e4f)}
+.era-stuart ::before{background:linear-gradient(90deg,#6a1b9a,#4a148c)}
+.era-georgian::before{background:linear-gradient(90deg,#2e7d32,#1b5e20)}
+.era-victorian::before{background:linear-gradient(90deg,#e65100,#bf360c)}
+.era-ww     ::before{background:linear-gradient(90deg,#37474f,#263238)}
+.era-modern ::before{background:linear-gradient(90deg,#0277bd,#01579b)}
+
+/* ── FOOTER ─────────────────────────────────────────────────────────── */
+footer{
+  background:#070708;text-align:center;padding:40px 20px;
+  color:rgba(232,230,224,.25);font-size:.78rem;
+  border-top:1px solid rgba(201,168,76,.12);
+}
+footer span{color:var(--gold);opacity:.6}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────────── */
+@media(max-width:640px){
+  .rulers,.battles,.inventions,.people{grid-template-columns:1fr}
+  .stats{gap:10px}.stat{flex:1 1 140px}
+  #hero h1{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ════════════════════════════════════════════════════════════ -->
+<nav id="nav">
+  <a href="#hero">Home</a>
+  <a href="#dynasty">Dynasties</a>
+  <a href="#early">Stone Age</a>
+  <a href="#romans">Romans</a>
+  <a href="#saxons">Saxons</a>
+  <a href="#normans">Normans</a>
+  <a href="#medieval">Middle Ages</a>
+  <a href="#tudors">Tudors</a>
+  <a href="#stuarts">Stuarts</a>
+  <a href="#georgian">Georgian</a>
+  <a href="#victorian">Victorian</a>
+  <a href="#ww1">WWI</a>
+  <a href="#ww2">WWII</a>
+  <a href="#postwar">Post-War</a>
+  <a href="#inventors">Inventors</a>
+  <a href="#reference">Reference</a>
+</nav>
+
+<!-- ══ HERO ═══════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <span class="hero-crown">👑</span>
+  <h1>A History of Britain</h1>
+  <p class="subtitle">Every era, every ruler, every event — from the Stone Age to the modern day. Built for the Life in the UK Test.</p>
+  <div class="era-pills">
+    <a href="#early"     class="era-pill" style="border-color:#a07040;color:#c8a060">🪨 Stone Age</a>
+    <a href="#romans"    class="era-pill" style="border-color:#c62828;color:#ef9a9a">⚔️ Romans</a>
+    <a href="#saxons"    class="era-pill" style="border-color:#ca8a04;color:#fbbf24">🛡️ Saxons</a>
+    <a href="#normans"   class="era-pill" style="border-color:#1565c0;color:#90caf9">🏰 Normans</a>
+    <a href="#medieval"  class="era-pill" style="border-color:#1565c0;color:#90caf9">⚜️ Middle Ages</a>
+    <a href="#tudors"    class="era-pill" style="border-color:#ad1457;color:#f48fb1">🌹 Tudors</a>
+    <a href="#stuarts"   class="era-pill" style="border-color:#6a1b9a;color:#ce93d8">📜 Stuarts</a>
+    <a href="#georgian"  class="era-pill" style="border-color:#2e7d32;color:#a5d6a7">🌍 Georgian</a>
+    <a href="#victorian" class="era-pill" style="border-color:#e65100;color:#ffcc80">🚂 Victorian</a>
+    <a href="#ww1"       class="era-pill" style="border-color:#455a64;color:#b0bec5">🌹 WWI &amp; WWII</a>
+    <a href="#postwar"   class="era-pill" style="border-color:#0277bd;color:#81d4fa">🏥 Post-War</a>
+    <a href="#inventors" class="era-pill" style="border-color:var(--gold);color:var(--gold-light)">💡 Inventors</a>
+  </div>
+</section>
+
+<!-- ══ DYNASTY RIVER ══════════════════════════════════════════════════ -->
+<section id="dynasty">
+  <h2>Dynasty Timeline</h2>
+  <div style="overflow-x:auto;padding-bottom:8px">
+  <div class="river">
+    <div class="dynasty-block">
+      <div class="dynasty-dot" style="background:#a07040;border-color:#a07040"></div>
+      <div class="dynasty-name" style="color:#c8a060">Pre-Roman</div>
+      <div class="dynasty-years">Before 55 BC</div>
+    </div>
+    <div class="dynasty-block">
+      <div class="dynasty-dot" style="background:#c62828;border-color:#c62828"></div>
+      <div class="dynasty-name" style="color:#ef9a9a">Roman</div>
+      <div class="dynasty-years">55 BC – AD 410</div>
+    </div>
+    <div class="dynasty-block">
+      <div class="dynasty-dot" style="background:#ca8a04;border-color:#ca8a04"></div>
+      <div class="dynasty-name" style="color:#fbbf24">Anglo-Saxon</div>
+      <div class="dynasty-years">410 – 1066</div>
+    </div>
+    <div class="dynasty-block">
+      <div class="dynasty-dot" style="background:#1565c0;border-color:#1565c0"></div>
+      <div class="dynasty-name" style="color:#90caf9">Norman</div>
+      <div class="dynasty-years">1066 – 1154</div>
+    </div>
+    <div class="dynasty-block">
+      <div class="dynasty-dot" style="background:#0d47a1;border-color:#0d47a1"></div>
+      <div class="dynasty-name" style="color:#90caf9">Plantagenet</div>
+      <div class="dynasty-years">1154 – 1485</div>
+    </div>
+    <div class="dynasty-block">
+      <div class="dynasty-dot" style="background:#ad1457;border-color:#ad1457"></div>
+      <div class="dynasty-name" style="color:#f48fb1">Tudor</div>
+      <div class="dynasty-years">1485 – 1603</div>
+    </div>
+    <div class="dynasty-block">
+      <div class="dynasty-dot" style="background:#6a1b9a;border-color:#6a1b9a"></div>
+      <div class="dynasty-name" style="color:#ce93d8">Stuart</div>
+      <div class="dynasty-years">1603 – 1714</div>
+    </div>
+    <div class="dynasty-block">
+      <div class="dynasty-dot" style="background:#2e7d32;border-color:#2e7d32"></div>
+      <div class="dynasty-name" style="color:#a5d6a7">Hanover</div>
+      <div class="dynasty-years">1714 – 1901</div>
+    </div>
+    <div class="dynasty-block">
+      <div class="dynasty-dot" style="background:#e65100;border-color:#e65100"></div>
+      <div class="dynasty-name" style="color:#ffcc80">Windsor</div>
+      <div class="dynasty-years">1917 – present</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  1. EARLY BRITAIN
+══════════════════════════════════════════════════════════════════════ -->
+<section id="early" class="era era-stone" style="background:linear-gradient(180deg,#130f07 0%,#0e0e0f 100%)">
+<div class="era-inner">
+  <div class="era-label" style="background:rgba(160,112,64,.18);border-color:rgba(160,112,64,.4);color:#c8a060">🪨 Chapter 1</div>
+  <h2 class="c-amber">Early Britain</h2>
+  <div class="era-period">Stone Age — Iron Age &nbsp;·&nbsp; Before 55 BC</div>
+  <p class="era-lede">Before the Romans arrived, Britain passed through three ages defined by the tools people used. Hunter-gatherers roamed a land once connected to Europe. Farmers, then metalworkers followed, laying the deep roots of British civilisation.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-val c-amber">~10,000</div>
+      <div class="stat-label">Years ago</div>
+      <div class="stat-note">Britain permanently separated from the continent by the English Channel</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val c-amber">~6,000</div>
+      <div class="stat-label">Years ago</div>
+      <div class="stat-note">First farmers arrived, probably from south-east Europe</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val c-amber">~4,000</div>
+      <div class="stat-label">Years ago</div>
+      <div class="stat-note">Bronze Age began — people learned to make bronze tools and weapons</div>
+    </div>
+  </div>
+
+  <div class="callout ca-gold">
+    <div class="callout-icon">🏔️</div>
+    <div>
+      <div class="callout-title">Stonehenge — Wiltshire, England</div>
+      <div class="callout-body">Probably a special gathering place for <strong>seasonal ceremonies</strong>. Still stands today in what is now the English county of Wiltshire. Built during the Stone and Bronze Ages.</div>
+    </div>
+  </div>
+
+  <div class="callout ca-gold" style="margin-top:0">
+    <div class="callout-icon">🏘️</div>
+    <div>
+      <div class="callout-title">Skara Brae — Orkney, Scotland <span class="badge-test">TEST</span></div>
+      <div class="callout-body">Located on <strong>Orkney, off the north coast of Scotland</strong>. The <strong>best preserved prehistoric village in northern Europe</strong>. It is Stone Age, not Norman, and it is in <strong>Scotland</strong>, not Northern Ireland.</div>
+    </div>
+  </div>
+
+  <div class="callout ca-red">
+    <div class="callout-icon">⚠️</div>
+    <div>
+      <div class="callout-title">Common confusion — separation date</div>
+      <div class="callout-body"><strong>10,000 years ago</strong> = Britain separated from the continent (Channel formed).<br><strong>6,000 years ago</strong> = First farmers arrived.<br><strong>4,000 years ago</strong> = Bronze Age started. <em>These three numbers are frequently mixed up in the test.</em></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:1rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin:36px 0 18px">Iron Age</h3>
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#c8a060"></div>
+      <div class="tl-year">Iron Age</div>
+      <div class="tl-title c-amber">Celtic Languages &amp; First Coins</div>
+      <div class="tl-desc">People spoke Celtic languages (still used today in parts of Wales, Scotland and Ireland). They made the first coins minted in Britain, some inscribed with the names of Iron Age kings — the very beginning of British recorded history. Maiden Castle in Dorset is an impressive surviving Iron Age hill fort.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  2. THE ROMANS
+══════════════════════════════════════════════════════════════════════ -->
+<section id="romans" class="era era-roman" style="background:linear-gradient(180deg,#150606 0%,#0e0e0f 100%)">
+<div class="era-inner">
+  <div class="era-label">⚔️ Chapter 2</div>
+  <h2 class="c-red">The Romans</h2>
+  <div class="era-period">55 BC – AD 410</div>
+  <p class="era-lede">Rome's legions left Britain a legacy of roads, towns, law and the first Christian communities. Three Roman figures are essential knowledge — and they each did very different things.</p>
+
+  <div class="callout ca-gold">
+    <div class="callout-icon">⚠️</div>
+    <div>
+      <div class="callout-title">Three Romans — never confuse them <span class="badge-test">TEST</span></div>
+      <div class="callout-body">
+        <strong>Julius Caesar (55 BC)</strong> — invaded, FAILED. Britain stayed free for 100 more years.<br>
+        <strong>Emperor Claudius (AD 43)</strong> — first SUCCESSFUL invasion. This is the test answer.<br>
+        <strong>Emperor Hadrian (AD 122)</strong> — never invaded. Built a wall to keep out the Picts.
+      </div>
+    </div>
+  </div>
+
+  <div class="rulers">
+    <div class="rc">
+      <div class="rc-stripe" style="background:#b71c1c"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🗡️</span>
+        <div class="rc-name">Julius Caesar</div>
+        <div class="rc-dates">55 BC</div>
+        <div class="rc-role c-red">First invasion — FAILED</div>
+        <ul class="rc-facts">
+          <li>Led the very first Roman invasion attempt in <strong>55 BC</strong></li>
+          <li>The invasion <strong>failed</strong> — Britain stayed outside the Empire</li>
+          <li>Another nearly 100 years passed before Rome tried again</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#c62828"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🦅</span>
+        <div class="rc-name">Emperor Claudius</div>
+        <div class="rc-dates">AD 43</div>
+        <div class="rc-role c-red">First SUCCESSFUL invasion <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Led the <strong>first successful Roman invasion of Britain in AD 43</strong></li>
+          <li>Some tribes resisted but Romans occupied almost all of Britain</li>
+          <li>This is the answer when the test asks about the successful invasion</li>
+          <li>Roman occupation lasted ~400 years after this</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#e53935"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🧱</span>
+        <div class="rc-name">Emperor Hadrian</div>
+        <div class="rc-dates">AD 122</div>
+        <div class="rc-role c-red">Built Hadrian's Wall <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Built a wall in <strong>northern England</strong> — <em>not</em> Scotland, <em>not</em> Wales</li>
+          <li>Purpose: to <strong>keep out the Picts</strong> (ancestors of the Scottish people)</li>
+          <li>The wall included forts: Housesteads and Vindolanda</li>
+          <li>Now a UNESCO World Heritage Site; popular walking area</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#7f0000"></div>
+      <div class="rc-body">
+        <span class="rc-icon">👸</span>
+        <div class="rc-name">Boudicca</div>
+        <div class="rc-dates">c. AD 60</div>
+        <div class="rc-role c-red">British rebel queen <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Queen of the <strong>Iceni tribe</strong> in what is now eastern England</li>
+          <li>Led a major rebellion against the Roman occupation</li>
+          <li>A <strong>statue of Boudicca stands on Westminster Bridge</strong>, near the Houses of Parliament</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-val c-red">AD 410</div>
+      <div class="stat-label">Romans Leave</div>
+      <div class="stat-note">Left to defend other parts of the Roman Empire — and never returned</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val c-red">400</div>
+      <div class="stat-label">Years of occupation</div>
+      <div class="stat-note">Romans built roads, towns, a legal structure, and introduced new plants and animals</div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  3. ANGLO-SAXONS & VIKINGS
+══════════════════════════════════════════════════════════════════════ -->
+<section id="saxons" class="era" style="background:linear-gradient(180deg,#100c02 0%,#0e0e0f 100%)">
+<div class="era-inner">
+  <div class="era-label" style="background:rgba(202,138,4,.18);border-color:rgba(202,138,4,.4);color:#fbbf24">🛡️ Chapter 3</div>
+  <h2 class="c-amber">Anglo-Saxons &amp; Vikings</h2>
+  <div class="era-period">AD 410 – 1066</div>
+  <p class="era-lede">After the Romans left, tribes from northern Europe — the Jutes, Angles and Saxons — invaded and settled, giving England its name and its language. Then came the Vikings, and one great king who defeated them all.</p>
+
+  <div class="rulers">
+    <div class="rc">
+      <div class="rc-stripe" style="background:#ca8a04"></div>
+      <div class="rc-body">
+        <span class="rc-icon">⚔️</span>
+        <div class="rc-name">King Alfred the Great</div>
+        <div class="rc-dates">Reigned 871–899</div>
+        <div class="rc-role c-amber">United Anglo-Saxon England <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li><strong>United the Anglo-Saxon kingdoms</strong> of England</li>
+          <li><strong>Defeated the Vikings</strong></li>
+          <li>Vikings who stayed lived in the east and north — an area called the <strong>Danelaw</strong></li>
+          <li>Many Viking place names survive there today (Grimsby, Scunthorpe)</li>
+          <li><em>Not King Canute</em> — Canute came later and was a Danish king</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#78350f"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🚢</span>
+        <div class="rc-name">Canute (Cnut)</div>
+        <div class="rc-dates">Reigned 1016–1035</div>
+        <div class="rc-role" style="color:#d97706">Danish king of England</div>
+        <ul class="rc-facts">
+          <li>First Danish king of England — a brief Scandinavian rule</li>
+          <li>Did <strong>not</strong> unite the kingdoms — that was <strong>Alfred the Great</strong></li>
+          <li>Anglo-Saxon kings returned to power after him</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#4b5563"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🏹</span>
+        <div class="rc-name">King Harold II</div>
+        <div class="rc-dates">1066 (Jan–Oct only)</div>
+        <div class="rc-role" style="color:#9ca3af">Last Anglo-Saxon king</div>
+        <ul class="rc-facts">
+          <li>Defeated by William of Normandy at the Battle of Hastings</li>
+          <li><strong>Killed in the battle</strong> in 1066</li>
+          <li>Did <em>not</em> order the Domesday Book — William the Conqueror did that</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout ca-blue" style="margin-top:8px">
+    <div class="callout-icon">🌊</div>
+    <div>
+      <div class="callout-title">The Vikings — AD 789</div>
+      <div class="callout-body">Vikings from Denmark and Norway <strong>first visited Britain in AD 789</strong> — raiding coastal towns. They eventually began to settle in the east of England and Scotland. Kenneth MacAlpin united the northern peoples; the term <strong>Scotland</strong> began to be used for that country during this period.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  4. THE NORMANS
+══════════════════════════════════════════════════════════════════════ -->
+<section id="normans" class="era era-medieval" style="background:linear-gradient(180deg,#04080f 0%,#0e0e0f 100%)">
+<div class="era-inner">
+  <div class="era-label">🏰 Chapter 4</div>
+  <h2 class="c-blue">The Norman Conquest</h2>
+  <div class="era-period">1066 — The most important year in English history</div>
+  <p class="era-lede">The Battle of Hastings in 1066 was the last time Britain was successfully invaded by a foreign power. It changed everything — language, law, and the structure of society.</p>
+
+  <div class="callout ca-gold">
+    <div class="callout-icon">⭐</div>
+    <div>
+      <div class="callout-title">1066 — most tested year in the exam <span class="badge-test">TEST</span></div>
+      <div class="callout-body"><strong>William, Duke of Normandy</strong> defeated <strong>King Harold</strong> at the Battle of Hastings. Harold was killed. William became king — <em>William the Conqueror</em>. He then ordered the <strong>Domesday Book</strong> — a survey of all towns, villages, landowners and animals. Commemorated by the <strong>Bayeux Tapestry</strong> (still in France).</div>
+    </div>
+  </div>
+
+  <div class="rulers">
+    <div class="rc">
+      <div class="rc-stripe" style="background:#1565c0"></div>
+      <div class="rc-body">
+        <span class="rc-icon">👑</span>
+        <div class="rc-name">William I — The Conqueror</div>
+        <div class="rc-dates">Reigned 1066–1087</div>
+        <div class="rc-role c-blue">First Norman king <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Duke of Normandy (northern France)</li>
+          <li>Won the <strong>Battle of Hastings, 14 October 1066</strong> — killed King Harold</li>
+          <li>Ordered the <strong>Domesday Book</strong> — a complete survey of England, still exists today</li>
+          <li>The Norman Conquest was the <strong>last successful foreign invasion of England</strong></li>
+          <li>Norman French influenced the development of the English language</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  5. THE MIDDLE AGES
+══════════════════════════════════════════════════════════════════════ -->
+<section id="medieval" class="era era-medieval" style="background:linear-gradient(180deg,#030710 0%,#0e0e0f 100%);padding-top:20px">
+<div class="era-inner">
+  <div class="era-label">⚜️ Chapter 5</div>
+  <h2 class="c-blue">The Middle Ages</h2>
+  <div class="era-period">1066 – 1485 &nbsp;·&nbsp; The Medieval Period</div>
+  <p class="era-lede">Almost constant war — at home against the Welsh, Scots and Irish, and abroad against France. Meanwhile Magna Carta, the Black Death, and the Wars of the Roses transformed English society.</p>
+
+  <div class="rulers">
+    <div class="rc">
+      <div class="rc-stripe" style="background:#1565c0"></div>
+      <div class="rc-body">
+        <span class="rc-icon">📜</span>
+        <div class="rc-name">King John</div>
+        <div class="rc-dates">Reigned 1199–1216</div>
+        <div class="rc-role c-blue">Signed the Magna Carta <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Forced by his nobles to agree to the <strong>Magna Carta in 1215</strong></li>
+          <li>Magna Carta = "Great Charter" — established that <strong>even the king is subject to the law</strong></li>
+          <li>Protected rights of the nobility; restricted the king's power to tax</li>
+          <li><em>Not Richard III</em> — that is the single most common wrong answer</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#0d47a1"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🏴󠁧󠁢󠁷󠁬󠁳󠁿</div>
+        <div class="rc-name">King Edward I</div>
+        <div class="rc-dates">Reigned 1272–1307</div>
+        <div class="rc-role c-blue">Annexed Wales <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li><strong>Statute of Rhuddlan, 1284</strong> — annexed Wales to the Crown of England</li>
+          <li>Built great castles: Conwy and Caernarvon</li>
+          <li>Failed to conquer Scotland — Robert the Bruce defeated the English at <strong>Battle of Bannockburn, 1314</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#1565c0"></div>
+      <div class="rc-body">
+        <span class="rc-icon">⚔️</span>
+        <div class="rc-name">King Henry V</div>
+        <div class="rc-dates">Reigned 1413–1422</div>
+        <div class="rc-role c-blue">Battle of Agincourt <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Won the <strong>Battle of Agincourt in 1415</strong></li>
+          <li>Defeated a much larger French army — famous English victory</li>
+          <li>Part of the <strong>Hundred Years War</strong> against France</li>
+          <li><em>Not the Battle of Waterloo</em> — Waterloo was 1815, four centuries later</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#7f0000"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🌹</span>
+        <div class="rc-name">Richard III</div>
+        <div class="rc-dates">Reigned 1483–1485</div>
+        <div class="rc-role c-red">Last Plantagenet — DIED at Bosworth</div>
+        <ul class="rc-facts">
+          <li>House of <strong>York</strong> — last Plantagenet king</li>
+          <li><strong>Killed at the Battle of Bosworth Field, 1485</strong></li>
+          <li>Was <em>never executed</em> — he died in battle</li>
+          <li>Did <em>not</em> sign the Magna Carta (John did, in 1215)</li>
+          <li>Defeated by Henry Tudor, who became Henry VII</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="battles">
+    <div class="battle">
+      <div class="battle-yr">1215</div>
+      <div class="battle-name c-blue">Magna Carta</div>
+      <div class="battle-desc"><strong>King John</strong> forced by nobles to sign. Established the king is subject to the law. The foundation of British constitutional democracy — still relevant today.</div>
+      <span class="battle-tag" style="background:rgba(21,101,192,.25);color:#90caf9">Constitutional milestone</span>
+    </div>
+    <div class="battle">
+      <div class="battle-yr">1314</div>
+      <div class="battle-name c-blue">Battle of Bannockburn</div>
+      <div class="battle-desc"><strong>Robert the Bruce</strong> led Scotland to victory against the English. Scotland secured its independence — England never conquered Scotland.</div>
+      <span class="battle-tag" style="background:rgba(21,101,192,.25);color:#90caf9">Scottish victory</span>
+    </div>
+    <div class="battle">
+      <div class="battle-yr">1415</div>
+      <div class="battle-name c-blue">Battle of Agincourt</div>
+      <div class="battle-desc"><strong>King Henry V</strong> defeated the French despite being vastly outnumbered. One of England's most celebrated military victories, during the Hundred Years War.</div>
+      <span class="battle-tag" style="background:rgba(39,174,96,.18);color:#a5d6a7">English victory</span>
+    </div>
+    <div class="battle">
+      <div class="battle-yr">1455–1485</div>
+      <div class="battle-name c-blue">Wars of the Roses</div>
+      <div class="battle-desc">Civil war between <strong>House of Lancaster</strong> (red rose) and <strong>House of York</strong> (white rose). Ended at Bosworth Field 1485 when Henry Tudor won.</div>
+      <span class="battle-tag" style="background:rgba(173,20,87,.2);color:#f48fb1">Lancaster won → Tudor era begins</span>
+    </div>
+  </div>
+
+  <div class="callout ca-red">
+    <div class="callout-icon">🦠</div>
+    <div>
+      <div class="callout-title">The Black Death — 1348 <span class="badge-test">TEST</span></div>
+      <div class="callout-body">A devastating plague killed about <strong>one third</strong> of the population of England — and a similar proportion in Scotland and Wales. One of the worst disasters ever to strike Britain. The labour shortages it caused helped break down feudalism.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  6. THE TUDORS
+══════════════════════════════════════════════════════════════════════ -->
+<section id="tudors" class="era era-tudor" style="background:linear-gradient(180deg,#120205 0%,#0e0e0f 100%)">
+<div class="era-inner">
+  <div class="era-label">🌹 Chapter 6</div>
+  <h2 class="c-red">The Tudors</h2>
+  <div class="era-period">1485 – 1603</div>
+  <p class="era-lede">The Tudor dynasty transformed England — breaking with Rome, creating a national Church, and producing a golden age of culture under Elizabeth I. Henry VIII's six marriages are essential knowledge.</p>
+
+  <div class="rulers">
+    <div class="rc">
+      <div class="rc-stripe" style="background:#ad1457"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🌹</span>
+        <div class="rc-name">Henry VII</div>
+        <div class="rc-dates">Reigned 1485–1509</div>
+        <div class="rc-role" style="color:#f48fb1">FIRST Tudor monarch <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li><strong>First Tudor monarch</strong> — won at Bosworth Field 1485, killing Richard III</li>
+          <li>Married <strong>Elizabeth of York</strong> — united the Lancaster and York families</li>
+          <li>Tudor rose = red rose with white rose inside, symbolising the union</li>
+          <li>Strengthened central government and reduced power of the nobles</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#880e4f"></div>
+      <div class="rc-body">
+        <span class="rc-icon">👑</span>
+        <div class="rc-name">Henry VIII</div>
+        <div class="rc-dates">Reigned 1509–1547</div>
+        <div class="rc-role" style="color:#f48fb1">Six wives · Church of England <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Had <strong>six wives</strong>: Catherine of Aragon, Anne Boleyn, Jane Seymour, Anne of Cleves, Catherine Howard, Catherine Parr</li>
+          <li>Established the <strong>Church of England</strong> so he could divorce <strong>Catherine of Aragon</strong> after the Pope refused</li>
+          <li>In the new Church, <strong>the king — not the Pope</strong> — had power over religious matters</li>
+          <li>Formally united Wales with England by the Act for the Government of Wales</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#b71c1c"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🩸</span>
+        <div class="rc-name">Mary I — "Bloody Mary"</div>
+        <div class="rc-dates">Reigned 1553–1558</div>
+        <div class="rc-role c-red">Catholic queen</div>
+        <ul class="rc-facts">
+          <li>Devout Catholic — <strong>persecuted Protestants</strong> (hence the nickname)</li>
+          <li>Married Philip II of Spain</li>
+          <li>Short reign; died without an heir — succeeded by her half-sister Elizabeth</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:var(--gold)"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🌟</span>
+        <div class="rc-name">Elizabeth I</div>
+        <div class="rc-dates">Reigned 1558–1603</div>
+        <div class="rc-role c-amber">The Golden Age <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Protestant — re-established the Church of England as the official Church</li>
+          <li>Defeated the <strong>Spanish Armada in 1588</strong> — Spain sent a huge fleet to conquer England; it failed</li>
+          <li>One of the most popular monarchs in English history</li>
+          <li>Never married and had no children — her heir was James VI of Scotland</li>
+          <li>Elizabethan period = golden age of poetry and drama — William Shakespeare</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout ca-gold">
+    <div class="callout-icon">🎭</div>
+    <div>
+      <div class="callout-title">William Shakespeare (1564–1616) <span class="badge-test">TEST</span></div>
+      <div class="callout-body">Born in <strong>Stratford-upon-Avon</strong>. Playwright and actor. Famous plays: <em>A Midsummer Night's Dream, Hamlet, Macbeth, Romeo and Juliet</em>. Had a great influence on the English language — invented many words still used today. The <strong>Globe Theatre</strong> in London is a modern copy of his original theatre.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  7. THE STUARTS
+══════════════════════════════════════════════════════════════════════ -->
+<section id="stuarts" class="era era-stuart" style="background:linear-gradient(180deg,#0d0313 0%,#0e0e0f 100%)">
+<div class="era-inner">
+  <div class="era-label">📜 Chapter 7</div>
+  <h2 class="c-purple">The Stuarts</h2>
+  <div class="era-period">1603 – 1714</div>
+  <p class="era-lede">The most turbulent century in British history. Civil war, a king executed, England briefly a republic, and finally the permanent transfer of power to Parliament. The Stuarts also gave us Guy Fawkes, the Plague, and the Great Fire of London.</p>
+
+  <div class="rulers">
+    <div class="rc">
+      <div class="rc-stripe" style="background:#6a1b9a"></div>
+      <div class="rc-body">
+        <span class="rc-icon">📖</span>
+        <div class="rc-name">James I (James VI of Scotland)</div>
+        <div class="rc-dates">Reigned 1603–1625</div>
+        <div class="rc-role c-purple">First Stuart king of England <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Was already <strong>James VI of Scotland</strong> — became James I of England in 1603</li>
+          <li>Elizabeth I's cousin — inherited when she died childless</li>
+          <li>Commissioned the <strong>King James Bible</strong> — new English translation, still used today</li>
+          <li>Scotland and England now <strong>shared a monarch but remained separate countries</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#7f0000"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🪓</span>
+        <div class="rc-name">Charles I</div>
+        <div class="rc-dates">Reigned 1625–1649</div>
+        <div class="rc-role c-red">EXECUTED 1649 — first English king executed <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Believed in the "Divine Right of Kings" — tried to rule without Parliament for 11 years</li>
+          <li><strong>English Civil War began 1642</strong>: King's men (Cavaliers) vs Parliament (Roundheads)</li>
+          <li>Parliament won. Charles was captured, tried, and <strong>executed in January 1649</strong></li>
+          <li>The <strong>first and only English king to be executed</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#4a148c"></div>
+      <div class="rc-body">
+        <span class="rc-icon">⚒️</span>
+        <div class="rc-name">Oliver Cromwell</div>
+        <div class="rc-dates">Ruled 1649–1658</div>
+        <div class="rc-role c-purple">Lord Protector — not king <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Led Parliament's army to victory in the Civil War</li>
+          <li>England became a <strong>Republic called the Commonwealth</strong></li>
+          <li>His title: <strong>Lord Protector</strong> — never king</li>
+          <li>Ruled until his death in 1658; his son Richard briefly succeeded him but failed</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#6a1b9a"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🎭</span>
+        <div class="rc-name">Charles II</div>
+        <div class="rc-dates">Reigned 1660–1685</div>
+        <div class="rc-role c-purple">The Restoration <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Invited back from exile in the Netherlands in 1660 — <strong>the Restoration</strong></li>
+          <li><strong>Great Plague of London, 1665</strong> — thousands died</li>
+          <li><strong>Great Fire of London, 1666</strong> — destroyed much of the city; Sir Christopher Wren rebuilt St Paul's Cathedral</li>
+          <li><strong>Habeas Corpus Act 1679</strong> — nobody can be held prisoner unlawfully</li>
+          <li>Founded the <strong>Royal Society</strong> (science) — Isaac Newton was an early member</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#2e7d32"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🌿</span>
+        <div class="rc-name">William III &amp; Mary II</div>
+        <div class="rc-dates">Reigned 1689–1702 / 1689–1694</div>
+        <div class="rc-role c-green">Glorious Revolution <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>William of Orange (Protestant, Netherlands) was <strong>invited by English Protestants</strong> to invade in 1688</li>
+          <li>James II fled — no fighting in England → called the <strong>Glorious Revolution</strong></li>
+          <li><strong>Bill of Rights 1689</strong> — confirmed Parliament's power; permanently limited the king's power</li>
+          <li>Beginning of <strong>constitutional monarchy</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#37474f"></div>
+      <div class="rc-body">
+        <span class="rc-icon">👸</span>
+        <div class="rc-name">Queen Anne</div>
+        <div class="rc-dates">Reigned 1702–1714</div>
+        <div class="rc-role" style="color:#b0bec5">Last Stuart monarch</div>
+        <ul class="rc-facts">
+          <li>Had no surviving children — the succession problem drove the Act of Union</li>
+          <li><strong>Act of Union 1707</strong> — England and Scotland united to form the <strong>Kingdom of Great Britain</strong></li>
+          <li>Scotland kept its own legal system, education system and Presbyterian Church</li>
+          <li>Last monarch from the House of Stuart</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cavaliers vs Roundheads -->
+  <div class="vs-panel">
+    <div class="vs-side" style="border-color:rgba(198,40,40,.3)">
+      <div class="vs-label" style="color:#ef9a9a">King's side</div>
+      <div class="vs-name">⚔️ Cavaliers</div>
+      <div class="vs-detail">Supported <strong>King Charles I</strong>. Wore long hair and fashionable clothes. "C for Crown" — Cavaliers served the Crown. Were defeated by Parliament.</div>
+    </div>
+    <div class="vs-divider">VS</div>
+    <div class="vs-side" style="border-color:rgba(21,101,192,.3)">
+      <div class="vs-label" style="color:#90caf9">Parliament's side</div>
+      <div class="vs-name">🪖 Roundheads</div>
+      <div class="vs-detail">Supported <strong>Parliament</strong>. Named for their short, round haircuts. Led by Oliver Cromwell. "R for Representatives" — Roundheads represented Parliament. They won.</div>
+    </div>
+  </div>
+
+  <div class="callout ca-gold">
+    <div class="callout-icon">💣</div>
+    <div>
+      <div class="callout-title">Gunpowder Plot — 5 November 1605 <span class="badge-test">TEST</span></div>
+      <div class="callout-body"><strong>Guy Fawkes</strong> and a group of Catholics attempted to blow up the <strong>Houses of Parliament</strong> on <strong>5 November 1605</strong>. They were caught. This is commemorated every year as <strong>Bonfire Night</strong>. It happened under <strong>James I</strong> — not Elizabeth I.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  8. GEORGIAN ERA
+══════════════════════════════════════════════════════════════════════ -->
+<section id="georgian" class="era era-georgian" style="background:linear-gradient(180deg,#020c03 0%,#0e0e0f 100%)">
+<div class="era-inner">
+  <div class="era-label">🌍 Chapter 8</div>
+  <h2 class="c-green">The Georgian Era</h2>
+  <div class="era-period">1714 – 1837 &nbsp;·&nbsp; Hanover Dynasty</div>
+  <p class="era-lede">Britain became a global empire and was transformed by the Industrial Revolution. The slave trade was abolished. Two pivotal naval battles — Trafalgar and Waterloo — secured British dominance. And the first Prime Minister took office.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-val c-green">1707</div>
+      <div class="stat-label">Act of Union</div>
+      <div class="stat-note">England + Scotland = Kingdom of Great Britain</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val c-green">1801</div>
+      <div class="stat-label">Second Act of Union</div>
+      <div class="stat-note">Ireland joined — creating the United Kingdom of Great Britain and Ireland</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val c-green">1721</div>
+      <div class="stat-label">First PM</div>
+      <div class="stat-note">Sir Robert Walpole — first person called Prime Minister (1721–1742)</div>
+    </div>
+  </div>
+
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#4caf50"></div>
+      <div class="tl-year">1721–1742</div>
+      <div class="tl-title c-green">Sir Robert Walpole — First Prime Minister <span class="badge-test">TEST</span></div>
+      <div class="tl-desc">Under King George I (who spoke little English and relied on his ministers), the most important minister became known as the Prime Minister. Walpole was the <strong>first person to hold this title</strong> — 1721 to 1742.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#4caf50"></div>
+      <div class="tl-year">1745</div>
+      <div class="tl-title c-green">Bonnie Prince Charlie's Rebellion <span class="badge-test">TEST</span></div>
+      <div class="tl-desc"><strong>Charles Edward Stuart</strong> — Bonnie Prince Charlie — landed in Scotland and raised a Highland army to reclaim the throne for the Stuarts. He was defeated at the <strong>Battle of Culloden in 1746</strong> and escaped to Europe. His supporters became known as Jacobites.<br><br><em>Robert Burns (1759–1796) was a Scottish poet — he wrote Auld Lang Syne. He was NOT the rebel leader.</em></div>
+      <div class="tl-callout" style="background:rgba(198,40,40,.1);border:1px solid rgba(198,40,40,.3);color:#ef9a9a;margin-top:12px">Bonnie Prince Charlie = rebel (1745). Robert Burns = poet (1759). Do not confuse them.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#4caf50"></div>
+      <div class="tl-year">1805</div>
+      <div class="tl-title c-green">Battle of Trafalgar <span class="badge-test">TEST</span></div>
+      <div class="tl-desc"><strong>Admiral Nelson</strong> commanded the British fleet against the combined French and Spanish fleets — a decisive British naval victory. Nelson was <strong>killed in the battle</strong>. <strong>Nelson's Column in Trafalgar Square</strong> commemorates him. His ship, HMS Victory, can be visited in Portsmouth.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#4caf50"></div>
+      <div class="tl-year">1807</div>
+      <div class="tl-title c-green">Slave Trade BANNED <span class="badge-test">TEST</span></div>
+      <div class="tl-desc">It became <strong>illegal to trade slaves in British ships or from British ports</strong>. Key figure: <strong>William Wilberforce</strong>, evangelical Christian MP. The first anti-slavery groups were the <strong>Quakers</strong> in the late 1700s.</div>
+      <div class="tl-callout" style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);color:var(--gold-light);margin-top:10px">1807 = slave TRADE banned. Slavery itself was not yet abolished.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#4caf50"></div>
+      <div class="tl-year">1815</div>
+      <div class="tl-title c-green">Battle of Waterloo <span class="badge-test">TEST</span></div>
+      <div class="tl-desc">The <strong>Duke of Wellington</strong> (the "Iron Duke") defeated <strong>Napoleon</strong> at Waterloo, ending the French Wars. Wellington later became Prime Minister. <em>Note: Waterloo is 1815 — not 1415. Henry V's battle was Agincourt in 1415.</em></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#4caf50"></div>
+      <div class="tl-year">1833</div>
+      <div class="tl-title c-green">Slavery ABOLISHED throughout the British Empire <span class="badge-test">TEST</span></div>
+      <div class="tl-desc">The <strong>Emancipation Act 1833</strong> abolished slavery throughout the entire British Empire — 26 years after the trade was first banned.</div>
+      <div class="tl-callout" style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);color:var(--gold-light);margin-top:10px">1833 = slavery ABOLISHED empire-wide.</div>
+    </div>
+  </div>
+
+  <!-- 1807 vs 1833 panel -->
+  <div class="vs-panel" style="margin-top:8px">
+    <div class="vs-side" style="border-color:rgba(201,168,76,.3)">
+      <div class="vs-label" style="color:var(--gold)">1807</div>
+      <div class="vs-name">⛓️ Slave Trade Banned</div>
+      <div class="vs-detail">It became <strong>illegal to trade slaves</strong> in British ships or from British ports. The buying and selling of people was outlawed in British commerce.</div>
+    </div>
+    <div class="vs-divider">→</div>
+    <div class="vs-side" style="border-color:rgba(201,168,76,.3)">
+      <div class="vs-label" style="color:var(--gold)">1833</div>
+      <div class="vs-name">🕊️ Slavery Abolished</div>
+      <div class="vs-detail">The <strong>Emancipation Act</strong> abolished slavery itself throughout the entire British Empire. Every enslaved person in British territories was freed.</div>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:.78rem;color:rgba(232,230,224,.4);margin-top:10px">Memory: <strong>T</strong>rade banned first (1807) · <strong>A</strong>bolished later (1833) · T comes before A in the alphabet</p>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  9. VICTORIAN ERA
+══════════════════════════════════════════════════════════════════════ -->
+<section id="victorian" class="era era-victorian" style="background:linear-gradient(180deg,#120600 0%,#0e0e0f 100%)">
+<div class="era-inner">
+  <div class="era-label">🚂 Chapter 9</div>
+  <h2 class="c-orange">The Victorian Era</h2>
+  <div class="era-period">1837 – 1901 &nbsp;·&nbsp; Queen Victoria's reign</div>
+  <p class="era-lede">64 years of a single queen. Britain became the world's greatest empire, the first industrial nation, and the birthplace of modern nursing, railways and the suffragette movement.</p>
+
+  <div class="rulers">
+    <div class="rc">
+      <div class="rc-stripe" style="background:#e65100"></div>
+      <div class="rc-body">
+        <span class="rc-icon">👸</span>
+        <div class="rc-name">Queen Victoria</div>
+        <div class="rc-dates">Reigned 1837–1901</div>
+        <div class="rc-role c-orange">Longest reign in British history <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Became queen at age <strong>18</strong> in 1837; reigned until 1901 — <strong>almost 64 years</strong></li>
+          <li>Longest reign of any British monarch (at the time of the handbook)</li>
+          <li>British Empire grew to cover all of India, Australia and large parts of Africa</li>
+          <li>Empire population: <strong>more than 400 million people</strong></li>
+          <li>Introduced the <strong>Victoria Cross</strong> medal during the Crimean War — for acts of valour</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#ff7043"></div>
+      <div class="tl-year">1832 &amp; 1867</div>
+      <div class="tl-title c-orange">Reform Acts — expanding the vote</div>
+      <div class="tl-desc">The Reform Act of 1832 greatly increased the number of people with the right to vote and abolished "rotten boroughs." The 1867 Act gave more working-class men the vote. Universal suffrage for all adults came in the 20th century.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#ff7043"></div>
+      <div class="tl-year">1830s–1840s</div>
+      <div class="tl-title c-orange">The Chartists <span class="badge-test">TEST</span></div>
+      <div class="tl-desc">A movement demanding the vote for working-class men and other reforms — including <strong>secret ballots</strong> and <strong>paid MPs</strong>. They presented petitions to Parliament.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#ff7043"></div>
+      <div class="tl-year">1853–1856</div>
+      <div class="tl-title c-orange">The Crimean War &amp; Florence Nightingale <span class="badge-test">TEST</span></div>
+      <div class="tl-desc">Britain, Turkey and France fought Russia. <strong>Florence Nightingale</strong> improved conditions in military hospitals in Turkey, dramatically reducing the mortality rate. In 1860 she founded the <strong>Nightingale Training School for nurses</strong> at St Thomas' Hospital, London — the foundation of modern nursing.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#ff7043"></div>
+      <div class="tl-year">1903–1928</div>
+      <div class="tl-title c-orange">Emmeline Pankhurst &amp; Women's Suffrage <span class="badge-test">TEST</span></div>
+      <div class="tl-desc"><strong>Emmeline Pankhurst</strong> founded the Women's Social and Political Union (WSPU) in 1903 — the first group whose members were called "suffragettes." They used civil disobedience: chaining to railings, smashing windows, hunger strikes. In <strong>1918</strong>, women over 30 got the vote. In <strong>1928</strong>, women got the vote at 21 — the same as men (Emmeline died shortly before this).</div>
+    </div>
+  </div>
+
+  <div class="people">
+    <div class="person">
+      <span class="person-em">🏥</span>
+      <div class="person-nm">Florence Nightingale</div>
+      <div class="person-yr">1820–1910</div>
+      <div class="person-tx">Founder of modern nursing. Improved military hospitals in the Crimean War. Founded the Nightingale Training School for nurses at St Thomas' Hospital in 1860.</div>
+    </div>
+    <div class="person">
+      <span class="person-em">✊</span>
+      <div class="person-nm">Emmeline Pankhurst</div>
+      <div class="person-yr">1858–1928</div>
+      <div class="person-tx">Founded WSPU (1903) and led the suffragette movement. Women over 30 got the vote in 1918; all women at 21 in 1928.</div>
+    </div>
+    <div class="person">
+      <span class="person-em">🔧</span>
+      <div class="person-nm">Isambard Kingdom Brunel</div>
+      <div class="person-yr">1806–1859</div>
+      <div class="person-tx">Engineer of the Great Western Railway (Paddington to south-west England), bridges and ships. Many of his bridges are still in use today.</div>
+    </div>
+    <div class="person">
+      <span class="person-em">🕊️</span>
+      <div class="person-nm">William Wilberforce</div>
+      <div class="person-yr">1759–1833</div>
+      <div class="person-tx">Evangelical Christian MP who led the campaign against the slave trade. Key figure in passing the 1807 ban and influencing the 1833 Emancipation Act.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  10. WORLD WAR I
+══════════════════════════════════════════════════════════════════════ -->
+<section id="ww1" class="era era-ww" style="background:linear-gradient(180deg,#040607 0%,#0e0e0f 100%)">
+<div class="era-inner">
+  <div class="era-label">🌹 Chapter 10</div>
+  <h2 class="c-teal">The First World War</h2>
+  <div class="era-period">1914 – 1918</div>
+  <p class="era-lede">The Great War ended 100 years of optimism and peace with catastrophic loss. Britain and its Empire fought the Central Powers across Europe and beyond. It ended at a precise moment that Britain still marks every year.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-val c-teal">1914</div>
+      <div class="stat-label">War began</div>
+      <div class="stat-note">Triggered by assassination of Archduke Franz Ferdinand (Austria), 28 June 1914</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val c-teal">11 Nov 1918</div>
+      <div class="stat-label">War ended — at 11:00 am <span class="badge-test">TEST</span></div>
+      <div class="stat-note">11th hour, 11th day, 11th month — Remembrance Day</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val c-teal">2 million+</div>
+      <div class="stat-label">British casualties</div>
+      <div class="stat-note">Battle of the Somme: ~60,000 British casualties on day one (July 1916)</div>
+    </div>
+  </div>
+
+  <div class="callout ca-blue">
+    <div class="callout-icon">🌏</div>
+    <div>
+      <div class="callout-title">The whole Empire fought</div>
+      <div class="callout-body">More than <strong>one million Indians</strong> fought for Britain; around 40,000 were killed. Men from the West Indies, Africa, Australia, New Zealand and Canada also fought. Britain was part of the <strong>Allied Powers</strong> against the <strong>Central Powers</strong> (Germany, Austro-Hungarian Empire, Ottoman Empire).</div>
+    </div>
+  </div>
+
+  <div class="callout ca-blue" style="margin-top:0">
+    <div class="callout-icon">🇮🇪</div>
+    <div>
+      <div class="callout-title">Partition of Ireland — 1922 <span class="badge-test">TEST</span></div>
+      <div class="callout-body">After the 1916 Easter Rising and a guerrilla war, a peace treaty was signed in 1921. In <strong>1922</strong> Ireland became two countries:<br>— <strong>Northern Ireland</strong> (6 counties, mainly Protestant) — remained part of the UK<br>— <strong>Irish Free State</strong> — became the Republic of Ireland in 1949</div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  11. WORLD WAR II
+══════════════════════════════════════════════════════════════════════ -->
+<section id="ww2" class="era era-ww" style="background:linear-gradient(180deg,#020507 0%,#0e0e0f 100%);padding-top:20px">
+<div class="era-inner">
+  <div class="era-label">✈️ Chapter 11</div>
+  <h2 class="c-teal">The Second World War</h2>
+  <div class="era-period">1939 – 1945</div>
+  <p class="era-lede">Britain stood alone against Nazi Germany for over a year. Churchill's leadership, the evacuation at Dunkirk, the RAF's victory in the Battle of Britain, and D-Day are all essential knowledge.</p>
+
+  <div class="rulers">
+    <div class="rc">
+      <div class="rc-stripe" style="background:#37474f"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🎖️</span>
+        <div class="rc-name">Winston Churchill</div>
+        <div class="rc-dates">PM: May 1940 – July 1945, then 1951–1955</div>
+        <div class="rc-role c-teal">Wartime leader — greatest Briton <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Became Prime Minister in <strong>May 1940</strong> when France fell to Germany</li>
+          <li>Refused to surrender to the Nazis — inspirational national leader</li>
+          <li>Conservative MP from 1900; former soldier and journalist</li>
+          <li>Lost the 1945 election; returned as PM in 1951</li>
+          <li>Voted <strong>greatest Briton of all time</strong> by the public in 2002</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    <p>"Never in the field of human conflict was so much owed by so many to so few."</p>
+    <cite>— Winston Churchill, speech to the House of Commons during the Battle of Britain, 1940</cite>
+  </div>
+
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#78909c"></div>
+      <div class="tl-year">September 1939</div>
+      <div class="tl-title c-teal">War Declared</div>
+      <div class="tl-desc">Hitler invaded Poland. Britain and France declared war on Germany.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#78909c"></div>
+      <div class="tl-year">May–June 1940</div>
+      <div class="tl-title c-teal">Dunkirk Evacuation <span class="badge-test">TEST</span></div>
+      <div class="tl-desc">German forces defeated the Allies and advanced through France. British and French troops were surrounded near Dunkirk. In a massive naval operation, <strong>over 300,000 men</strong> were evacuated from the beaches — with civilian volunteers in small pleasure and fishing boats helping the Navy. This spirit of collective effort is still called the <strong>"Dunkirk spirit."</strong></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#78909c"></div>
+      <div class="tl-year">Summer 1940</div>
+      <div class="tl-title c-teal">Battle of Britain <span class="badge-test">TEST</span></div>
+      <div class="tl-desc">Germany needed to control the air before invading Britain. The <strong>Royal Air Force</strong> (flying Spitfires and Hurricanes) defeated the German Luftwaffe in the air. Britain held. German air force continued bombing cities at night — called <strong>the Blitz</strong>. Coventry was almost totally destroyed.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#78909c"></div>
+      <div class="tl-year">6 June 1944</div>
+      <div class="tl-title c-teal">D-Day — Normandy Landings</div>
+      <div class="tl-desc">Allied forces landed in Normandy, northern France. The turning point — allied forces pressed through France into Germany.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#78909c"></div>
+      <div class="tl-year">May 1945</div>
+      <div class="tl-title c-teal">Germany Defeated — V-E Day</div>
+      <div class="tl-desc">Allied forces comprehensively defeated Germany. Victory in Europe.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:#78909c"></div>
+      <div class="tl-year">August 1945</div>
+      <div class="tl-title c-teal">Japan Surrenders — War Ends</div>
+      <div class="tl-desc">The United States dropped atomic bombs on <strong>Hiroshima and Nagasaki</strong>. Japan surrendered. The war was over. British scientists at Manchester and Cambridge had contributed to splitting the atom.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  12. POST-WAR BRITAIN
+══════════════════════════════════════════════════════════════════════ -->
+<section id="postwar" class="era era-modern" style="background:linear-gradient(180deg,#020a12 0%,#0e0e0f 100%)">
+<div class="era-inner">
+  <div class="era-label">🏥 Chapter 12</div>
+  <h2 class="c-blue">Post-War Britain &amp; Modern Era</h2>
+  <div class="era-period">1945 – present</div>
+  <p class="era-lede">After victory, Britain rebuilt itself with the welfare state and NHS. The Empire gave way to the Commonwealth. Successive Prime Ministers shaped the modern nation — and devolution gave Scotland, Wales and Northern Ireland their own assemblies.</p>
+
+  <!-- Attlee vs Beveridge — the most confused pair -->
+  <div class="vs-panel">
+    <div class="vs-side" style="border-color:rgba(2,119,189,.4)">
+      <div class="vs-label" style="color:#81d4fa">Wrote the plan</div>
+      <div class="vs-name">📋 William Beveridge</div>
+      <div class="vs-detail">Economist. Wrote the <strong>1942 Beveridge Report</strong> — identified five "Giant Evils": Want, Disease, Ignorance, Squalor, Idleness. Provided the blueprint for the welfare state. He was <em>not</em> Prime Minister. He wrote the idea.</div>
+    </div>
+    <div class="vs-divider">→</div>
+    <div class="vs-side" style="border-color:rgba(2,119,189,.4)">
+      <div class="vs-label" style="color:#81d4fa">Led the action</div>
+      <div class="vs-name">🏥 Clement Attlee</div>
+      <div class="vs-detail"><strong>Labour PM 1945–1951.</strong> Won the 1945 election in a landslide. Established the <strong>NHS in 1948</strong> (Minister for Health: Aneurin Bevan). Created the welfare state. Nationalised railways, coal mines, gas, water, electricity.</div>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:.78rem;color:rgba(232,230,224,.4);margin-top:10px">Memory: <strong>Beveridge = Book</strong> (wrote the report). <strong>Attlee = Action</strong> (created the NHS).</p>
+
+  <div class="rulers" style="margin-top:32px">
+    <div class="rc">
+      <div class="rc-stripe" style="background:#0277bd"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🏥</span>
+        <div class="rc-name">Clement Attlee</div>
+        <div class="rc-dates">PM 1945–1951</div>
+        <div class="rc-role c-blue">Created the NHS <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li>Labour PM after the 1945 landslide election</li>
+          <li>Established the <strong>NHS in 1948</strong> — free healthcare for all</li>
+          <li>Introduced the welfare state — "cradle to the grave" social security</li>
+          <li>Granted independence to India, Pakistan and Ceylon in 1947</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#c62828"></div>
+      <div class="rc-body">
+        <span class="rc-icon">💼</span>
+        <div class="rc-name">Margaret Thatcher</div>
+        <div class="rc-dates">PM 1979–1990</div>
+        <div class="rc-role c-red">First woman Prime Minister <span class="badge-test">TEST</span></div>
+        <ul class="rc-facts">
+          <li><strong>First woman Prime Minister</strong> of the United Kingdom — elected 1979</li>
+          <li>Longest-serving PM of the 20th century (11 years)</li>
+          <li>Privatised nationalised industries; imposed controls on trade unions</li>
+          <li>Recovered the <strong>Falkland Islands from Argentina in 1982</strong></li>
+          <li>Worked with US President Reagan; helped end the Cold War</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-stripe" style="background:#2e7d32"></div>
+      <div class="rc-body">
+        <span class="rc-icon">🕊️</span>
+        <div class="rc-name">Tony Blair</div>
+        <div class="rc-dates">PM 1997–2007</div>
+        <div class="rc-role c-green">Devolution &amp; Good Friday Agreement</div>
+        <ul class="rc-facts">
+          <li>Labour PM — introduced <strong>Scottish Parliament</strong> and <strong>Welsh Assembly</strong></li>
+          <li><strong>Good Friday Agreement, 1998</strong> — Northern Ireland peace process</li>
+          <li>Northern Ireland Assembly elected 1999; suspended 2002; reinstated 2007</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Devolution numbers -->
+  <div class="callout ca-gold" style="margin-top:8px">
+    <div class="callout-icon">🏛️</div>
+    <div>
+      <div class="callout-title">Devolved Assembly Sizes — MUST memorise <span class="badge-test">TEST</span></div>
+      <div class="callout-body">
+        <strong>Scottish Parliament</strong> = <strong style="font-size:1.2em">129</strong> members (MSPs)<br>
+        <strong>National Assembly for Wales (Senedd)</strong> = <strong style="font-size:1.2em">60</strong> members<br>
+        <strong>Northern Ireland Assembly</strong> = <strong style="font-size:1.2em">90</strong> members<br><br>
+        Memory — ascending order, W→NI→S: <strong>60 · 90 · 129</strong>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  13. GREAT BRITISH INVENTIONS
+══════════════════════════════════════════════════════════════════════ -->
+<section id="inventors" class="era" style="background:linear-gradient(180deg,#0d0900 0%,#0e0e0f 100%)">
+<div class="era-inner">
+  <div class="era-label" style="background:var(--gold-dim);border-color:rgba(201,168,76,.4);color:var(--gold-light)">💡 Chapter 13</div>
+  <h2 class="c-amber">Great British Inventions</h2>
+  <div class="era-period">18th century – present</div>
+  <p class="era-lede">Britain led the world in science and invention. The specific names below are directly tested — know which person invented which thing.</p>
+
+  <div class="inventions">
+    <div class="inv">
+      <span class="inv-icon">📺</span>
+      <div class="inv-item">Television</div>
+      <div class="inv-who">John Logie Baird (Scottish)</div>
+      <div class="inv-yr c-amber">1920s development<br>First broadcast 1932</div>
+    </div>
+    <div class="inv">
+      <span class="inv-icon">🌐</span>
+      <div class="inv-item">World Wide Web</div>
+      <div class="inv-who">Sir Tim Berners-Lee</div>
+      <div class="inv-yr c-amber">First transfer 25 Dec 1990</div>
+    </div>
+    <div class="inv">
+      <span class="inv-icon">💊</span>
+      <div class="inv-item">Penicillin</div>
+      <div class="inv-who">Alexander Fleming (Scottish)</div>
+      <div class="inv-yr c-amber">Discovered 1928<br>Nobel Prize 1945</div>
+    </div>
+    <div class="inv">
+      <span class="inv-icon">📡</span>
+      <div class="inv-item">Radar</div>
+      <div class="inv-who">Sir Robert Watson-Watt (Scottish)</div>
+      <div class="inv-yr c-amber">First test 1935</div>
+    </div>
+    <div class="inv">
+      <span class="inv-icon">✈️</span>
+      <div class="inv-item">Jet Engine</div>
+      <div class="inv-who">Sir Frank Whittle (RAF)</div>
+      <div class="inv-yr c-amber">Developed 1930s</div>
+    </div>
+    <div class="inv">
+      <span class="inv-icon">💻</span>
+      <div class="inv-item">Computing (Turing Machine)</div>
+      <div class="inv-who">Alan Turing</div>
+      <div class="inv-yr c-amber">1930s — basis of modern computing</div>
+    </div>
+    <div class="inv">
+      <span class="inv-icon">🧬</span>
+      <div class="inv-item">DNA Structure</div>
+      <div class="inv-who">Francis Crick (British) + James Watson</div>
+      <div class="inv-yr c-amber">1953 — Nobel Prize</div>
+    </div>
+    <div class="inv">
+      <span class="inv-icon">🚤</span>
+      <div class="inv-item">Hovercraft</div>
+      <div class="inv-who">Sir Christopher Cockerell</div>
+      <div class="inv-yr c-amber">1950s</div>
+    </div>
+    <div class="inv">
+      <span class="inv-icon">🏧</span>
+      <div class="inv-item">ATM / Cashpoint</div>
+      <div class="inv-who">James Goodfellow</div>
+      <div class="inv-yr c-amber">1967 — first at Barclays, Enfield</div>
+    </div>
+    <div class="inv">
+      <span class="inv-icon">🐑</span>
+      <div class="inv-item">Cloning (Dolly the sheep)</div>
+      <div class="inv-who">Sir Ian Wilmot &amp; Keith Campbell</div>
+      <div class="inv-yr c-amber">1996 — first cloned mammal</div>
+    </div>
+    <div class="inv">
+      <span class="inv-icon">🛩️</span>
+      <div class="inv-item">Concorde</div>
+      <div class="inv-who">Britain &amp; France jointly</div>
+      <div class="inv-yr c-amber">Flew 1969 · Passengers 1976 · Retired 2003</div>
+    </div>
+    <div class="inv">
+      <span class="inv-icon">🔬</span>
+      <div class="inv-item">Insulin (co-discovered)</div>
+      <div class="inv-who">John MacLeod (Scottish)</div>
+      <div class="inv-yr c-amber">Treats diabetes</div>
+    </div>
+  </div>
+
+  <div class="callout ca-red">
+    <div class="callout-icon">⚠️</div>
+    <div>
+      <div class="callout-title">Most confused inventor pairs</div>
+      <div class="callout-body">
+        <strong>Television</strong> = <strong>John Logie Baird</strong> (1920s). NOT Tim Berners-Lee.<br>
+        <strong>World Wide Web</strong> = <strong>Sir Tim Berners-Lee</strong> (1990). NOT Baird.<br>
+        <strong>Computing theory</strong> = <strong>Alan Turing</strong>. NOT the internet.<br>
+        <strong>Penicillin</strong> = <strong>Alexander Fleming</strong>. NOT Watson-Watt (that's radar).
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+  14. COMPLETE QUICK REFERENCE
+══════════════════════════════════════════════════════════════════════ -->
+<section id="reference" class="era" style="background:#080809;padding:60px 24px">
+<div class="era-inner">
+  <div style="text-align:center;margin-bottom:36px">
+    <div class="era-label" style="display:inline-flex;background:var(--gold-dim);border-color:rgba(201,168,76,.4);color:var(--gold-light)">📋 Complete Reference</div>
+    <h2 style="color:var(--gold-light);margin-top:12px">All Rulers &amp; Leaders at a Glance</h2>
+  </div>
+
+  <div style="overflow-x:auto;border-radius:var(--radius);border:1px solid rgba(255,255,255,.07)">
+  <table class="ref-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Period</th>
+        <th>House / Party</th>
+        <th>Why They Matter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="rn">William I (Conqueror)</td><td class="rp">1066–1087</td><td>Norman</td><td>Won Hastings; ordered Domesday Book; last successful invasion of England <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">King John</td><td class="rp">1199–1216</td><td>Plantagenet</td><td>Forced to sign Magna Carta 1215 <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Edward I</td><td class="rp">1272–1307</td><td>Plantagenet</td><td>Statute of Rhuddlan 1284 — annexed Wales <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Robert the Bruce</td><td class="rp">1306–1329</td><td>Scottish king</td><td>Won Battle of Bannockburn 1314; Scotland remained free <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Henry V</td><td class="rp">1413–1422</td><td>Lancaster</td><td>Won Battle of Agincourt 1415 <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Richard III</td><td class="rp">1483–1485</td><td>York (Plantagenet)</td><td>KILLED at Bosworth 1485 — last Plantagenet; NOT executed, NOT Magna Carta</td></tr>
+      <tr><td class="rn">Henry VII</td><td class="rp">1485–1509</td><td>Tudor (first)</td><td>FIRST Tudor — won Bosworth 1485 <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Henry VIII</td><td class="rp">1509–1547</td><td>Tudor</td><td>Six wives; founded Church of England to divorce Catherine of Aragon <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Mary I ("Bloody Mary")</td><td class="rp">1553–1558</td><td>Tudor</td><td>Catholic; persecuted Protestants</td></tr>
+      <tr><td class="rn">Elizabeth I</td><td class="rp">1558–1603</td><td>Tudor (last)</td><td>Defeated Spanish Armada 1588; golden age <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">James I (= James VI Scotland)</td><td class="rp">1603–1625</td><td>Stuart (first)</td><td>First Stuart king of England; King James Bible <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Charles I</td><td class="rp">1625–1649</td><td>Stuart</td><td>Civil War; EXECUTED 1649 — first English king executed <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Oliver Cromwell</td><td class="rp">1649–1658</td><td>Commonwealth</td><td>Lord Protector (not king); English Republic <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Charles II</td><td class="rp">1660–1685</td><td>Stuart</td><td>The Restoration; Great Fire 1666; Habeas Corpus Act 1679 <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">James II</td><td class="rp">1685–1688</td><td>Stuart</td><td>Catholic king; fled — triggered Glorious Revolution</td></tr>
+      <tr><td class="rn">William III &amp; Mary II</td><td class="rp">1689–1702</td><td>Orange/Stuart</td><td>Glorious Revolution; Bill of Rights 1689 <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Queen Anne</td><td class="rp">1702–1714</td><td>Stuart (last)</td><td>Act of Union 1707 — Great Britain formed</td></tr>
+      <tr><td class="rn">Sir Robert Walpole</td><td class="rp">1721–1742</td><td>PM (Whig)</td><td>FIRST Prime Minister <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Queen Victoria</td><td class="rp">1837–1901</td><td>Hanover/Windsor</td><td>Longest reign; British Empire at peak <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Winston Churchill</td><td class="rp">1940–45; 1951–55</td><td>Conservative PM</td><td>Led UK in WWII; greatest Briton of all time <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Clement Attlee</td><td class="rp">1945–1951</td><td>Labour PM</td><td>Created NHS 1948; welfare state <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Harold Macmillan</td><td class="rp">1957–1963</td><td>Conservative PM</td><td>"Wind of change" speech; 1950s prosperity</td></tr>
+      <tr><td class="rn">Margaret Thatcher</td><td class="rp">1979–1990</td><td>Conservative PM</td><td>First woman PM; privatisation; Falklands 1982 <span class="badge-test">TEST</span></td></tr>
+      <tr><td class="rn">Tony Blair</td><td class="rp">1997–2007</td><td>Labour PM</td><td>Scottish Parliament; Welsh Assembly; Good Friday Agreement 1998</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+</section>
+
+<footer>
+  A History of Britain &nbsp;·&nbsp; <span>Life in the UK Test</span> &nbsp;·&nbsp; Based on the Official Handbook, 3rd Edition &nbsp;·&nbsp; All facts verified against the handbook
+</footer>
+
+<script>
+// Highlight active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('#nav a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`#nav a[href="#${e.target.id}"]`);
+      if (active) { active.classList.add('active'); active.scrollIntoView({inline:'center',behavior:'smooth'}); }
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

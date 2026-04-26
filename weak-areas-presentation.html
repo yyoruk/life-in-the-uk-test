@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life in the UK — Weak Areas Study Guide</title>
+<style>
+  :root {
+    --red:    #e63946;
+    --orange: #f4a261;
+    --green:  #2a9d8f;
+    --blue:   #457b9d;
+    --purple: #7b2d8b;
+    --dark:   #1d3557;
+    --light:  #f1faee;
+    --warn:   #fff3cd;
+    --warn-border: #ffc107;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #222; }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(135deg, var(--dark) 0%, #2b4f76 100%);
+    color: white; padding: 40px 20px 30px; text-align: center;
+  }
+  header h1 { font-size: 2.2rem; margin-bottom: 8px; }
+  header p  { font-size: 1.1rem; opacity: .85; }
+
+  /* ─── SCORE BANNER ─── */
+  .scores {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+    padding: 28px 20px; background: white; border-bottom: 3px solid #dde;
+  }
+  .score-card {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 14px 22px; border-radius: 12px; min-width: 130px;
+    font-size: .85rem; font-weight: 600; color: white;
+  }
+  .score-card .num  { font-size: 2rem; font-weight: 800; line-height: 1; }
+  .score-card .lbl  { font-size: .75rem; opacity: .9; margin-top: 2px; }
+  .pass  { background: var(--green); }
+  .fail  { background: var(--red); }
+  .warn-card { background: var(--orange); }
+
+  /* ─── SECTION TITLES ─── */
+  .section-title {
+    text-align: center; padding: 36px 20px 10px;
+    font-size: 1.6rem; font-weight: 700; color: var(--dark);
+  }
+  .section-sub {
+    text-align: center; color: #555; font-size: .95rem; margin-bottom: 28px;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline-wrap { padding: 10px 20px 40px; max-width: 900px; margin: 0 auto; }
+  .timeline { position: relative; padding-left: 20px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 22px; top: 0; bottom: 0;
+    width: 4px; background: linear-gradient(to bottom, var(--blue), var(--purple));
+    border-radius: 2px;
+  }
+  .tl-item { position: relative; padding: 0 0 30px 52px; }
+  .tl-dot {
+    position: absolute; left: 10px; top: 6px; width: 28px; height: 28px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: .8rem; font-weight: 800; color: white; z-index: 1;
+  }
+  .tl-dot.wrong { background: var(--red); }
+  .tl-dot.ok    { background: var(--green); }
+  .tl-card {
+    background: white; border-radius: 10px; padding: 14px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .tl-card.wrong-card { border-left: 5px solid var(--red); }
+  .tl-card.ok-card    { border-left: 5px solid var(--green); }
+  .tl-date { font-weight: 800; font-size: 1rem; color: var(--dark); }
+  .tl-event { font-weight: 600; font-size: .95rem; margin: 2px 0 6px; }
+  .tl-detail { font-size: .85rem; color: #444; line-height: 1.5; }
+  .tl-confusion {
+    display: inline-block; margin-top: 8px; padding: 4px 10px;
+    background: #fff0f0; border: 1px solid #ffcdd2;
+    border-radius: 6px; font-size: .8rem; color: var(--red);
+  }
+  .tl-correct {
+    display: inline-block; margin-top: 8px; padding: 4px 10px;
+    background: #e8f5e9; border: 1px solid #c8e6c9;
+    border-radius: 6px; font-size: .8rem; color: #2e7d32;
+  }
+
+  /* ─── TOPIC CARDS GRID ─── */
+  .cards-wrap { display: flex; flex-wrap: wrap; gap: 20px; padding: 0 20px 40px; max-width: 1100px; margin: 0 auto; }
+  .topic-card {
+    background: white; border-radius: 12px; padding: 20px 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    flex: 1 1 300px;
+  }
+  .topic-card .tc-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  }
+  .tc-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .tc-title { font-weight: 700; font-size: 1rem; color: var(--dark); }
+  .tc-errors { font-size: .78rem; color: var(--red); font-weight: 600; }
+  .vs-box {
+    display: flex; gap: 12px; align-items: stretch; margin: 10px 0;
+  }
+  .vs-wrong, .vs-right {
+    flex: 1; padding: 10px 12px; border-radius: 8px; font-size: .82rem; line-height: 1.5;
+  }
+  .vs-wrong { background: #fff0f0; border: 1px solid #ffcdd2; }
+  .vs-right  { background: #e8f5e9; border: 1px solid #a5d6a7; }
+  .vs-label  { font-weight: 800; font-size: .7rem; display: block; margin-bottom: 4px; text-transform: uppercase; }
+  .vs-wrong .vs-label { color: var(--red); }
+  .vs-right .vs-label { color: #2e7d32; }
+  .mnemonic {
+    background: #fffde7; border: 1px solid #ffe082; border-radius: 8px;
+    padding: 8px 12px; font-size: .82rem; line-height: 1.5; margin-top: 10px;
+  }
+  .mnemonic strong { color: var(--orange); }
+
+  /* ─── COMPARISON TABLE ─── */
+  .compare-wrap { padding: 0 20px 50px; max-width: 900px; margin: 0 auto; }
+  .compare-table {
+    width: 100%; border-collapse: collapse; background: white;
+    border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  }
+  .compare-table th {
+    padding: 13px 18px; font-size: .85rem; text-align: left;
+  }
+  .compare-table th:first-child { background: var(--dark); color: white; width: 30%; }
+  .compare-table th.wrong-col   { background: #ffcdd2; color: #b71c1c; width: 35%; }
+  .compare-table th.right-col   { background: #c8e6c9; color: #1b5e20; width: 35%; }
+  .compare-table td {
+    padding: 11px 18px; font-size: .85rem; border-bottom: 1px solid #eee;
+    vertical-align: top;
+  }
+  .compare-table td:first-child { font-weight: 700; color: var(--dark); background: #f8f9fe; }
+  .compare-table td.wrong-cell  { background: #fff5f5; color: #c62828; }
+  .compare-table td.right-cell  { background: #f0fff4; color: #1b5e20; }
+
+  /* ─── NUMBER GRID ─── */
+  .numbers-grid {
+    display: flex; flex-wrap: wrap; gap: 16px; max-width: 900px;
+    margin: 0 auto; padding: 0 20px 50px; justify-content: center;
+  }
+  .num-card {
+    background: white; border-radius: 12px; padding: 20px 24px;
+    text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    min-width: 160px; flex: 1 1 160px;
+  }
+  .num-big { font-size: 3rem; font-weight: 900; line-height: 1; }
+  .num-topic { font-size: .8rem; font-weight: 700; text-transform: uppercase;
+               letter-spacing: .05em; margin-top: 8px; }
+  .num-detail { font-size: .78rem; color: #666; margin-top: 4px; line-height: 1.4; }
+  .n-red    { color: var(--red); border-top: 4px solid var(--red); }
+  .n-blue   { color: var(--blue); border-top: 4px solid var(--blue); }
+  .n-green  { color: var(--green); border-top: 4px solid var(--green); }
+  .n-purple { color: var(--purple); border-top: 4px solid var(--purple); }
+  .n-orange { color: var(--orange); border-top: 4px solid var(--orange); }
+
+  /* ─── PROGRESS BAR SECTION ─── */
+  .progress-wrap { padding: 0 20px 50px; max-width: 700px; margin: 0 auto; }
+  .progress-item { margin-bottom: 18px; }
+  .prog-label { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: .9rem; font-weight: 600; }
+  .prog-bar-bg { height: 22px; background: #e9ecef; border-radius: 11px; overflow: hidden; }
+  .prog-bar    { height: 100%; border-radius: 11px; display: flex; align-items: center;
+                 padding-left: 12px; font-size: .75rem; font-weight: 700; color: white;
+                 transition: width .5s; }
+
+  /* ─── FLASH CARD SECTION ─── */
+  .flash-wrap { padding: 0 20px 60px; max-width: 900px; margin: 0 auto; }
+  .flash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .flash-card {
+    background: white; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .flash-q {
+    padding: 14px 16px; font-weight: 700; font-size: .9rem;
+    color: white; line-height: 1.4;
+  }
+  .flash-a {
+    padding: 12px 16px; font-size: .88rem; line-height: 1.5; color: #333;
+  }
+  .flash-a strong { color: var(--dark); }
+
+  /* colour helpers */
+  .bg-red    { background: var(--red); }
+  .bg-blue   { background: var(--blue); }
+  .bg-green  { background: var(--green); }
+  .bg-purple { background: var(--purple); }
+  .bg-orange { background: var(--orange); }
+  .bg-dark   { background: var(--dark); }
+
+  /* ─── FOOTER ─── */
+  footer { text-align: center; padding: 28px; color: #888; font-size: .82rem;
+           background: var(--dark); color: #aab; }
+  .errors-badge {
+    display: inline-block; background: var(--red); color: white;
+    border-radius: 12px; padding: 1px 8px; font-size: .72rem;
+    font-weight: 700; margin-left: 6px; vertical-align: middle;
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.5rem; }
+    .score-card .num { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header>
+  <h1>Life in the UK — Weak Areas Study Guide</h1>
+  <p>Based on your answers across all 5 practice tests &bull; Focus on History</p>
+</header>
+
+<!-- ══════════ SCORE OVERVIEW ══════════ -->
+<div class="scores">
+  <div class="score-card pass">
+    <span class="num">20/24</span>
+    <span>History Test</span>
+    <span class="lbl">83% · PASS</span>
+  </div>
+  <div class="score-card pass">
+    <span class="num">20/24</span>
+    <span>Practice Test 1</span>
+    <span class="lbl">83% · PASS</span>
+  </div>
+  <div class="score-card fail">
+    <span class="num">17/24</span>
+    <span>Practice Test 2</span>
+    <span class="lbl">71% · FAIL ✗</span>
+  </div>
+  <div class="score-card warn-card">
+    <span class="num">18/24</span>
+    <span>Practice Test 3</span>
+    <span class="lbl">75% · PASS (barely)</span>
+  </div>
+  <div class="score-card pass">
+    <span class="num">23/24</span>
+    <span>Practice Test 4</span>
+    <span class="lbl">96% · PASS</span>
+  </div>
+</div>
+
+<!-- ══════════ HISTORY TIMELINE ══════════ -->
+<div class="section-title">Key History Timeline</div>
+<div class="section-sub">Events you got wrong are marked <span style="color:var(--red);font-weight:700">in red</span> — pay extra attention to those</div>
+
+<div class="timeline-wrap">
+<div class="timeline">
+
+  <div class="tl-item">
+    <div class="tl-dot wrong">✗</div>
+    <div class="tl-card wrong-card">
+      <div class="tl-date">~10,000 years ago</div>
+      <div class="tl-event">Britain separates from the European continent</div>
+      <div class="tl-detail">The Channel formed, permanently separating Britain from the continent.</div>
+      <div class="tl-confusion">You selected: 4,000 years ago ✗</div>
+      <div class="tl-correct">Correct answer: 10,000 years ago ✓</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot wrong">✗</div>
+    <div class="tl-card wrong-card">
+      <div class="tl-date">Prehistoric (before Roman invasion)</div>
+      <div class="tl-event">Skara Brae — best preserved prehistoric village</div>
+      <div class="tl-detail">Located on Orkney, off the <strong>north coast of Scotland</strong>. It is the best preserved prehistoric village in northern Europe.</div>
+      <div class="tl-confusion">You selected: Northern Ireland — a Norman castle ✗</div>
+      <div class="tl-correct">Correct: Scotland — prehistoric village ✓</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot wrong">✗</div>
+    <div class="tl-card wrong-card">
+      <div class="tl-date">AD 43</div>
+      <div class="tl-event">First successful Roman invasion</div>
+      <div class="tl-detail"><strong>Emperor Claudius</strong> led the first SUCCESSFUL invasion of Britain in AD 43. Julius Caesar tried in 55 BC but failed.</div>
+      <div class="tl-confusion">You selected: Emperor Hadrian (who built the wall in AD 122) ✗</div>
+      <div class="tl-correct">Correct: Emperor Claudius, AD 43 ✓</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">AD 43–410</div>
+      <div class="tl-event">Roman occupation of Britain</div>
+      <div class="tl-detail">Romans occupied Britain for nearly 400 years. Hadrian's Wall was built in AD 122 to keep out the <strong>Picts</strong> (ancestors of the Scottish). Romans left in AD 410.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">871–899</div>
+      <div class="tl-event">King Alfred the Great unites Anglo-Saxon kingdoms</div>
+      <div class="tl-detail"><strong>King Alfred the Great</strong> (not Canute!) united Anglo-Saxon kingdoms and defeated the Vikings.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1066</div>
+      <div class="tl-event">Battle of Hastings — Norman Conquest</div>
+      <div class="tl-detail"><strong>William, Duke of Normandy</strong> defeated King Harold and became King William I (the Conqueror). He ordered the <strong>Domesday Book</strong>.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1215</div>
+      <div class="tl-event">Magna Carta signed by King John</div>
+      <div class="tl-detail"><strong>King John</strong> (NOT Richard III) was forced by his nobles to sign the Magna Carta, establishing that the king was subject to the law.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1314</div>
+      <div class="tl-event">Battle of Bannockburn</div>
+      <div class="tl-detail"><strong>Robert the Bruce</strong> defeated the English at Bannockburn, securing Scottish independence.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1348</div>
+      <div class="tl-event">The Black Death</div>
+      <div class="tl-detail">Killed about <strong>one third</strong> of the population of England (and similar proportions in Scotland and Wales).</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot wrong">✗</div>
+    <div class="tl-card wrong-card">
+      <div class="tl-date">1415</div>
+      <div class="tl-event">Battle of Agincourt</div>
+      <div class="tl-detail"><strong>King Henry V</strong> defeated the French at the <strong>Battle of Agincourt</strong> in 1415 during the Hundred Years War.</div>
+      <div class="tl-confusion">You selected: Battle of Waterloo (1815 — a century later!) ✗</div>
+      <div class="tl-correct">Correct: Battle of Agincourt, 1415 ✓</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1455–1485</div>
+      <div class="tl-event">Wars of the Roses</div>
+      <div class="tl-detail">Civil war between <strong>House of Lancaster</strong> (red rose) and <strong>House of York</strong> (white rose). Ended at Battle of Bosworth Field, 1485.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot wrong">✗</div>
+    <div class="tl-card wrong-card">
+      <div class="tl-date">1485</div>
+      <div class="tl-event">First Tudor monarch — Henry VII</div>
+      <div class="tl-detail"><strong>Henry Tudor became King Henry VII</strong> after defeating Richard III at Bosworth Field. He was the <em>first</em> Tudor monarch. Richard III was the last Plantagenet — he <em>lost</em> the battle.</div>
+      <div class="tl-confusion">You selected: Richard III as first Tudor ✗</div>
+      <div class="tl-correct">Correct: Henry VII = first Tudor ✓</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1509–1547</div>
+      <div class="tl-event">Henry VIII — six wives, Church of England</div>
+      <div class="tl-detail">Henry VIII had <strong>six wives</strong> and established the <strong>Church of England</strong> so he could divorce Catherine of Aragon after the Pope refused.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1588</div>
+      <div class="tl-event">Defeat of the Spanish Armada</div>
+      <div class="tl-detail">Under <strong>Queen Elizabeth I</strong>, England defeated the Spanish Armada.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1605</div>
+      <div class="tl-event">Gunpowder Plot</div>
+      <div class="tl-detail"><strong>Guy Fawkes</strong> and a group of Catholics attempted to blow up the Houses of Parliament on 5 November 1605.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot wrong">✗</div>
+    <div class="tl-card wrong-card">
+      <div class="tl-date">1642–1649</div>
+      <div class="tl-event">English Civil War — Cavaliers vs Roundheads</div>
+      <div class="tl-detail">King <strong>Charles I</strong> fought Parliament. His supporters = <strong>Cavaliers</strong>. Parliament's supporters = <strong>Roundheads</strong>. Charles I was executed in 1649.</div>
+      <div class="tl-confusion">You confused Cavaliers with Roundheads (2 times!) ✗</div>
+      <div class="tl-correct">Cavaliers = King (C for Crown). Roundheads = Parliament ✓</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot wrong">✗</div>
+    <div class="tl-card wrong-card">
+      <div class="tl-date">1649</div>
+      <div class="tl-event">Charles I executed — first English king executed</div>
+      <div class="tl-detail"><strong>Charles I</strong> was the first English king to be executed, in 1649, following the Civil War.</div>
+      <div class="tl-confusion">You selected: Richard III executed in 1485 ✗</div>
+      <div class="tl-correct">Correct: Charles I, 1649 (Richard III died in battle, was never executed) ✓</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1660</div>
+      <div class="tl-event">The Restoration — Charles II</div>
+      <div class="tl-detail"><strong>Charles II</strong> was restored to the throne in 1660 after Cromwell's death. Oliver Cromwell's title was <strong>Lord Protector</strong>.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1688</div>
+      <div class="tl-event">Glorious Revolution</div>
+      <div class="tl-detail"><strong>William of Orange</strong> invaded. James II fled. The <strong>Bill of Rights 1689</strong> confirmed Parliament's power and limits on the king.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1707</div>
+      <div class="tl-event">Act of Union — Kingdom of Great Britain</div>
+      <div class="tl-detail">England and Scotland united to form the <strong>Kingdom of Great Britain</strong> in 1707. Ireland joined in 1801.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot wrong">✗</div>
+    <div class="tl-card wrong-card">
+      <div class="tl-date">1745</div>
+      <div class="tl-event">Bonnie Prince Charlie's Rebellion</div>
+      <div class="tl-detail"><strong>Bonnie Prince Charlie</strong> (Charles Edward Stuart) attempted to reclaim the throne for the Stuarts in 1745. He was defeated at the Battle of Culloden in 1746. <em>Robert Burns was a poet, not a rebel leader.</em></div>
+      <div class="tl-confusion">You selected: Robert Burns ✗ (he was a famous Scottish poet)</div>
+      <div class="tl-correct">Correct: Bonnie Prince Charlie ✓</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1805</div>
+      <div class="tl-event">Battle of Trafalgar</div>
+      <div class="tl-detail"><strong>Admiral Nelson</strong> led the British fleet against France and Spain. He was killed during the battle.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot wrong">✗</div>
+    <div class="tl-card wrong-card">
+      <div class="tl-date">1807 &amp; 1833</div>
+      <div class="tl-event">Abolition of Slavery — TWO different dates</div>
+      <div class="tl-detail">These are two <em>separate</em> events that are very easy to mix up!</div>
+      <div class="tl-confusion">You confused the two dates (3 times across all tests!) ✗</div>
+      <div class="tl-correct">1807 = slave TRADE banned in British ships.<br>1833 = slavery ABOLISHED throughout the empire ✓</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1914–1918</div>
+      <div class="tl-event">First World War</div>
+      <div class="tl-detail">WWI ended at 11:00 am on <strong>11 November 1918</strong>.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot ok">✓</div>
+    <div class="tl-card ok-card">
+      <div class="tl-date">1939–1945</div>
+      <div class="tl-event">Second World War</div>
+      <div class="tl-detail"><strong>Winston Churchill</strong> = PM from May 1940. Dunkirk evacuation = 1940. D-Day Normandy = 1944. War ended 1945.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot wrong">✗</div>
+    <div class="tl-card wrong-card">
+      <div class="tl-date">1942 &amp; 1945</div>
+      <div class="tl-event">Beveridge Report &amp; Clement Attlee's NHS</div>
+      <div class="tl-detail"><strong>William Beveridge</strong> wrote the <strong>1942 Beveridge Report</strong> (the idea). <strong>Clement Attlee</strong> won the 1945 election and <strong>established the NHS</strong> in 1948 (the action).</div>
+      <div class="tl-confusion">You selected William Beveridge as PM who created the NHS ✗</div>
+      <div class="tl-correct">Beveridge = report writer. Attlee = Prime Minister who acted on it ✓</div>
+    </div>
+  </div>
+
+</div><!-- /timeline -->
+</div><!-- /timeline-wrap -->
+
+
+<!-- ══════════ HISTORY WEAK SPOTS ══════════ -->
+<div class="section-title">Top History Mistakes — Side by Side</div>
+<div class="section-sub">What you answered vs what the correct answer is</div>
+
+<div class="compare-wrap">
+<table class="compare-table">
+  <tr>
+    <th>Topic</th>
+    <th class="wrong-col">Your Wrong Answer ✗</th>
+    <th class="right-col">Correct Answer ✓</th>
+  </tr>
+  <tr>
+    <td>Age Britain separated from continent</td>
+    <td class="wrong-cell">4,000 years ago</td>
+    <td class="right-cell">10,000 years ago</td>
+  </tr>
+  <tr>
+    <td>Skara Brae</td>
+    <td class="wrong-cell">Northern Ireland — Norman castle</td>
+    <td class="right-cell">Scotland (Orkney) — prehistoric village</td>
+  </tr>
+  <tr>
+    <td>First successful Roman invasion</td>
+    <td class="wrong-cell">Emperor Hadrian (he built the wall, AD 122)</td>
+    <td class="right-cell">Emperor Claudius, AD 43</td>
+  </tr>
+  <tr>
+    <td>Henry V's battle — 1415</td>
+    <td class="wrong-cell">Battle of Waterloo (1815 — wrong century!)</td>
+    <td class="right-cell">Battle of Agincourt, 1415</td>
+  </tr>
+  <tr>
+    <td>First Tudor monarch</td>
+    <td class="wrong-cell">Richard III (he LOST and died at Bosworth)</td>
+    <td class="right-cell">Henry VII (he WON at Bosworth, 1485)</td>
+  </tr>
+  <tr>
+    <td>Who signed the Magna Carta?</td>
+    <td class="wrong-cell">Richard III</td>
+    <td class="right-cell">King John, 1215</td>
+  </tr>
+  <tr>
+    <td>Who ordered the Domesday Book?</td>
+    <td class="wrong-cell">King Harold (he was killed at Hastings)</td>
+    <td class="right-cell">William the Conqueror (who defeated Harold)</td>
+  </tr>
+  <tr>
+    <td>King's men in English Civil War</td>
+    <td class="wrong-cell">Roundheads (×2 errors!)</td>
+    <td class="right-cell">Cavaliers (Roundheads = Parliament)</td>
+  </tr>
+  <tr>
+    <td>First English king executed</td>
+    <td class="wrong-cell">Richard III in 1485</td>
+    <td class="right-cell">Charles I in 1649 (Richard III died in battle)</td>
+  </tr>
+  <tr>
+    <td>1745 Stuart rebellion leader</td>
+    <td class="wrong-cell">Robert Burns (he was a poet!)</td>
+    <td class="right-cell">Bonnie Prince Charlie (Charles Edward Stuart)</td>
+  </tr>
+  <tr>
+    <td>Slavery dates</td>
+    <td class="wrong-cell">Confused 1807 and 1833 (×3 errors!)</td>
+    <td class="right-cell">1807 = trade banned · 1833 = slavery abolished</td>
+  </tr>
+  <tr>
+    <td>Who established the NHS?</td>
+    <td class="wrong-cell">William Beveridge (wrote the report, not PM)</td>
+    <td class="right-cell">Clement Attlee (PM from 1945)</td>
+  </tr>
+</table>
+</div>
+
+
+<!-- ══════════ MOST CONFUSED PAIRS ══════════ -->
+<div class="section-title">The Most Confused Pairs</div>
+<div class="section-sub">These are the specific pairs that keep tripping you up — with memory tricks</div>
+
+<div class="cards-wrap">
+
+  <div class="topic-card">
+    <div class="tc-header">
+      <div class="tc-icon bg-red">⚔️</div>
+      <div>
+        <div class="tc-title">Cavaliers vs Roundheads</div>
+        <div class="tc-errors">Wrong 2 times across tests</div>
+      </div>
+    </div>
+    <div class="vs-box">
+      <div class="vs-wrong">
+        <span class="vs-label">Wrong thinking</span>
+        Roundheads = King's men
+      </div>
+      <div class="vs-right">
+        <span class="vs-label">Truth</span>
+        <strong>C</strong>avaliers = <strong>C</strong>rown (King)<br>
+        <strong>R</strong>oundheads = <strong>R</strong>epresentatives (Parliament)
+      </div>
+    </div>
+    <div class="mnemonic">
+      <strong>Memory trick:</strong> <em>"C for Crown — Cavaliers served the Crown. R for Republic — Roundheads wanted Parliament to rule."</em>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tc-header">
+      <div class="tc-icon bg-blue">⛓️</div>
+      <div>
+        <div class="tc-title">Slavery: 1807 vs 1833</div>
+        <div class="tc-errors">Wrong 3 times — most repeated error!</div>
+      </div>
+    </div>
+    <div class="vs-box">
+      <div class="vs-wrong">
+        <span class="vs-label">Common mistake</span>
+        Mixing up which date abolished slavery completely
+      </div>
+      <div class="vs-right">
+        <span class="vs-label">Truth</span>
+        <strong>1807</strong> = TRADE banned in British ships<br>
+        <strong>1833</strong> = SLAVERY abolished everywhere in empire
+      </div>
+    </div>
+    <div class="mnemonic">
+      <strong>Memory trick:</strong> <em>"T (Trade) comes before A (Abolished) in the alphabet — Trade banned 1807 comes BEFORE Abolished 1833."</em>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tc-header">
+      <div class="tc-icon bg-green">🏛️</div>
+      <div>
+        <div class="tc-title">Attlee vs Beveridge</div>
+        <div class="tc-errors">Wrong 2 times across tests</div>
+      </div>
+    </div>
+    <div class="vs-box">
+      <div class="vs-wrong">
+        <span class="vs-label">Wrong thinking</span>
+        Beveridge created the NHS
+      </div>
+      <div class="vs-right">
+        <span class="vs-label">Truth</span>
+        <strong>Beveridge</strong> = wrote the 1942 <strong>Report</strong><br>
+        <strong>Attlee</strong> = PM who <strong>Acted</strong> on it (NHS 1948)
+      </div>
+    </div>
+    <div class="mnemonic">
+      <strong>Memory trick:</strong> <em>"Beveridge wrote the Book. Attlee took Action."</em>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tc-header">
+      <div class="tc-icon bg-purple">👑</div>
+      <div>
+        <div class="tc-title">Henry VII vs Richard III</div>
+        <div class="tc-errors">Wrong 2 times across tests</div>
+      </div>
+    </div>
+    <div class="vs-box">
+      <div class="vs-wrong">
+        <span class="vs-label">Wrong thinking</span>
+        Richard III = first Tudor king
+      </div>
+      <div class="vs-right">
+        <span class="vs-label">Truth</span>
+        <strong>Richard III</strong> = last Plantagenet, DIED at Bosworth<br>
+        <strong>Henry VII</strong> = first Tudor, WON at Bosworth 1485
+      </div>
+    </div>
+    <div class="mnemonic">
+      <strong>Memory trick:</strong> <em>"Richard III died fighting. Henry VII thrived. Henry VII = H7 = started the Tudor line."</em>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tc-header">
+      <div class="tc-icon bg-orange">🎻</div>
+      <div>
+        <div class="tc-title">Bonnie Prince Charlie vs Robert Burns</div>
+        <div class="tc-errors">Wrong 1 time — easy to mix up Scots</div>
+      </div>
+    </div>
+    <div class="vs-box">
+      <div class="vs-wrong">
+        <span class="vs-label">Wrong thinking</span>
+        Robert Burns led the 1745 rebellion
+      </div>
+      <div class="vs-right">
+        <span class="vs-label">Truth</span>
+        <strong>Bonnie Prince Charlie</strong> = 1745 rebellion<br>
+        <strong>Robert Burns</strong> = famous Scottish poet
+      </div>
+    </div>
+    <div class="mnemonic">
+      <strong>Memory trick:</strong> <em>"Burns BURNED the pages of poems — he was a poet. Charlie CHARGED into battle."</em>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tc-header">
+      <div class="tc-icon bg-blue">🏛️</div>
+      <div>
+        <div class="tc-title">Emperor Claudius vs Hadrian vs Caesar</div>
+        <div class="tc-errors">Wrong 2 times — all three confused</div>
+      </div>
+    </div>
+    <div class="vs-box">
+      <div class="vs-wrong">
+        <span class="vs-label">Common mistake</span>
+        Hadrian invaded in AD 43 · Caesar succeeded
+      </div>
+      <div class="vs-right">
+        <span class="vs-label">Truth</span>
+        <strong>Caesar</strong> = tried in 55 BC, FAILED<br>
+        <strong>Claudius</strong> = succeeded in AD 43<br>
+        <strong>Hadrian</strong> = built the wall in AD 122
+      </div>
+    </div>
+    <div class="mnemonic">
+      <strong>Memory trick:</strong> <em>"Claudius = Conqueror (AD 43). Hadrian = Huge wall (AD 122). Caesar = Came but failed."</em>
+    </div>
+  </div>
+
+</div><!-- /cards-wrap -->
+
+
+<!-- ══════════ NON-HISTORY WEAK AREAS ══════════ -->
+<div class="section-title">Non-History Weak Areas</div>
+<div class="section-sub">Topics outside history that you got wrong multiple times</div>
+
+<div class="cards-wrap">
+
+  <div class="topic-card">
+    <div class="tc-header">
+      <div class="tc-icon bg-red">🚗</div>
+      <div>
+        <div class="tc-title">Minimum Driving Age</div>
+        <div class="tc-errors">Wrong 3 times — single most repeated error!</div>
+      </div>
+    </div>
+    <div class="vs-box">
+      <div class="vs-wrong">
+        <span class="vs-label">Your answer every time</span>
+        18 years old
+      </div>
+      <div class="vs-right">
+        <span class="vs-label">Correct answer</span>
+        <strong>17 years old</strong> to drive a car or motorcycle
+      </div>
+    </div>
+    <div class="mnemonic">
+      <strong>Memory trick:</strong> <em>"17 is the age of a <strong>new</strong> driver — one year before voting (18). Drive at 17, Vote at 18."</em>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tc-header">
+      <div class="tc-icon bg-blue">🗺️</div>
+      <div>
+        <div class="tc-title">Great Britain vs United Kingdom</div>
+        <div class="tc-errors">Wrong 2 times across tests</div>
+      </div>
+    </div>
+    <div class="vs-box">
+      <div class="vs-wrong">
+        <span class="vs-label">Wrong thinking</span>
+        Great Britain includes Northern Ireland
+      </div>
+      <div class="vs-right">
+        <span class="vs-label">Truth</span>
+        <strong>Great Britain</strong> = England + Scotland + Wales (3)<br>
+        <strong>UK</strong> = Great Britain + Northern Ireland (4)
+      </div>
+    </div>
+    <div class="mnemonic">
+      <strong>Memory trick:</strong> <em>"GB = 3. UK = 4 (add Northern Ireland). The official name: 'United Kingdom of Great Britain AND Northern Ireland.'"</em>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tc-header">
+      <div class="tc-icon bg-green">🏝️</div>
+      <div>
+        <div class="tc-title">Crown Dependencies</div>
+        <div class="tc-errors">Wrong 2 times across tests</div>
+      </div>
+    </div>
+    <div class="vs-box">
+      <div class="vs-wrong">
+        <span class="vs-label">Wrong thinking</span>
+        Scotland is a Crown dependency
+      </div>
+      <div class="vs-right">
+        <span class="vs-label">Truth</span>
+        Crown dependencies = <strong>Isle of Man</strong> + <strong>Channel Islands</strong><br>
+        (Not part of the UK — have their own governments)
+      </div>
+    </div>
+    <div class="mnemonic">
+      <strong>Memory trick:</strong> <em>"Crown dependencies are ISLANDS — Isle of Man and Channel Islands. Scotland is part of Great Britain."</em>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tc-header">
+      <div class="tc-icon bg-purple">🏛️</div>
+      <div>
+        <div class="tc-title">Life Peers — Who Appoints Them?</div>
+        <div class="tc-errors">Wrong 1 time</div>
+      </div>
+    </div>
+    <div class="vs-box">
+      <div class="vs-wrong">
+        <span class="vs-label">Wrong thinking</span>
+        The House of Commons appoints life peers
+      </div>
+      <div class="vs-right">
+        <span class="vs-label">Truth</span>
+        The <strong>Monarch</strong> appoints life peers,<br>on the advice of the <strong>Prime Minister</strong>
+      </div>
+    </div>
+    <div class="mnemonic">
+      <strong>Memory trick:</strong> <em>"The Queen/King makes peers — a 'peer' is an honour the Crown bestows, on advice from the PM."</em>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tc-header">
+      <div class="tc-icon bg-orange">⚖️</div>
+      <div>
+        <div class="tc-title">Scottish Courts</div>
+        <div class="tc-errors">Wrong 2 times across tests</div>
+      </div>
+    </div>
+    <div class="vs-box">
+      <div class="vs-wrong">
+        <span class="vs-label">Wrong thinking</span>
+        Sheriff Court = minor offences in Scotland
+      </div>
+      <div class="vs-right">
+        <span class="vs-label">Truth</span>
+        <strong>Justice of the Peace Court</strong> = minor offences<br>
+        <strong>Sheriff Court</strong> = serious criminal cases
+      </div>
+    </div>
+    <div class="mnemonic">
+      <strong>Memory trick:</strong> <em>"A Justice of the Peace handles peace-keeping (small stuff). A Sheriff is serious — think 'Sheriff of Nottingham' hunting outlaws."</em>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="tc-header">
+      <div class="tc-icon bg-dark">🧑‍⚖️</div>
+      <div>
+        <div class="tc-title">Jury Service Age Range</div>
+        <div class="tc-errors">Wrong 2 times across tests</div>
+      </div>
+    </div>
+    <div class="vs-box">
+      <div class="vs-wrong">
+        <span class="vs-label">Wrong thinking</span>
+        21–75 or 16–65
+      </div>
+      <div class="vs-right">
+        <span class="vs-label">Truth</span>
+        <strong>18 to 70</strong> — anyone on the electoral register
+      </div>
+    </div>
+    <div class="mnemonic">
+      <strong>Memory trick:</strong> <em>"You can vote at 18, so you can serve on a jury from 18. You retire from jury duty before you're 71."</em>
+    </div>
+  </div>
+
+</div><!-- /cards-wrap -->
+
+
+<!-- ══════════ NUMBERS TO MEMORISE ══════════ -->
+<div class="section-title">Critical Numbers to Memorise</div>
+<div class="section-sub">These exact numbers come up repeatedly and are easy to mix up</div>
+
+<div class="numbers-grid">
+  <div class="num-card">
+    <div class="num-big n-blue">60</div>
+    <div class="num-topic n-blue">Welsh Senedd</div>
+    <div class="num-detail">National Assembly for Wales has <strong>60</strong> members</div>
+  </div>
+  <div class="num-card">
+    <div class="num-big n-purple">90</div>
+    <div class="num-topic n-purple">NI Assembly</div>
+    <div class="num-detail">Northern Ireland Assembly has <strong>90</strong> members</div>
+  </div>
+  <div class="num-card">
+    <div class="num-big n-green">129</div>
+    <div class="num-topic n-green">Scottish Parliament</div>
+    <div class="num-detail">Scottish Parliament (MSPs) has <strong>129</strong> members</div>
+  </div>
+  <div class="num-card">
+    <div class="num-big n-red">17</div>
+    <div class="num-topic n-red">Driving Age</div>
+    <div class="num-detail">Minimum age to drive a car or motorbike is <strong>17</strong></div>
+  </div>
+  <div class="num-card">
+    <div class="num-big n-orange">18–70</div>
+    <div class="num-topic n-orange">Jury Service</div>
+    <div class="num-detail">Jury service required for ages <strong>18 to 70</strong></div>
+  </div>
+  <div class="num-card">
+    <div class="num-big n-blue">1807</div>
+    <div class="num-topic n-blue">Slave Trade</div>
+    <div class="num-detail">Slave <strong>trade</strong> banned from British ships/ports</div>
+  </div>
+  <div class="num-card">
+    <div class="num-big n-green">1833</div>
+    <div class="num-topic n-green">Slavery Abolished</div>
+    <div class="num-detail">Slavery fully <strong>abolished</strong> throughout British Empire</div>
+  </div>
+  <div class="num-card">
+    <div class="num-big n-red">1707</div>
+    <div class="num-topic n-red">Act of Union</div>
+    <div class="num-detail">England + Scotland united to form Great Britain</div>
+  </div>
+</div>
+
+
+<!-- ══════════ QUICK-FIRE FLASH CARDS ══════════ -->
+<div class="section-title">Quick-Fire Revision Cards</div>
+<div class="section-sub">Read the question — recall the answer — check below</div>
+
+<div class="flash-wrap">
+<div class="flash-grid">
+
+  <div class="flash-card">
+    <div class="flash-q bg-red">Who was the first Tudor monarch and how did he become king?</div>
+    <div class="flash-a"><strong>Henry VII.</strong> He defeated Richard III at the Battle of Bosworth Field in 1485. Richard III was the last Plantagenet king — Henry became the first Tudor.</div>
+  </div>
+
+  <div class="flash-card">
+    <div class="flash-q bg-blue">When did Henry V win the Battle of Agincourt?</div>
+    <div class="flash-a"><strong>1415.</strong> Henry V defeated the French at Agincourt during the Hundred Years War. (Not Waterloo — that was 1815, 400 years later!)</div>
+  </div>
+
+  <div class="flash-card">
+    <div class="flash-q bg-green">Cavaliers vs Roundheads — who supported whom?</div>
+    <div class="flash-a"><strong>Cavaliers = King's men.</strong> Roundheads = Parliament's supporters. Charles I was executed in 1649. Oliver Cromwell (a Roundhead) became Lord Protector.</div>
+  </div>
+
+  <div class="flash-card">
+    <div class="flash-q bg-purple">1807 and 1833 — what happened in each year?</div>
+    <div class="flash-a"><strong>1807:</strong> it became illegal to trade slaves in British ships or ports. <strong>1833:</strong> the Emancipation Act abolished slavery throughout the British Empire.</div>
+  </div>
+
+  <div class="flash-card">
+    <div class="flash-q bg-orange">William Beveridge vs Clement Attlee — what did each do?</div>
+    <div class="flash-a"><strong>Beveridge</strong> wrote the 1942 Beveridge Report (ideas for welfare state). <strong>Attlee</strong> became PM after Labour won in 1945 and established the NHS in 1948.</div>
+  </div>
+
+  <div class="flash-card">
+    <div class="flash-q bg-red">Which Roman emperor successfully invaded Britain, and when?</div>
+    <div class="flash-a"><strong>Emperor Claudius, AD 43.</strong> Julius Caesar tried in 55 BC but failed. Hadrian built the wall in AD 122 — he did not invade, he just built defences.</div>
+  </div>
+
+  <div class="flash-card">
+    <div class="flash-q bg-blue">What is the minimum driving age in the UK?</div>
+    <div class="flash-a"><strong>17 years old.</strong> (Not 18!) You can drive at 17, vote at 18, serve on a jury from 18 to 70.</div>
+  </div>
+
+  <div class="flash-card">
+    <div class="flash-q bg-green">Great Britain vs the United Kingdom — what's the difference?</div>
+    <div class="flash-a"><strong>Great Britain</strong> = England + Scotland + Wales (3 countries). <strong>UK</strong> = Great Britain + Northern Ireland (4 countries). Crown dependencies (Isle of Man, Channel Islands) are NOT part of the UK.</div>
+  </div>
+
+  <div class="flash-card">
+    <div class="flash-q bg-purple">Who led the 1745 rebellion to reclaim the throne for the Stuarts?</div>
+    <div class="flash-a"><strong>Bonnie Prince Charlie</strong> (Charles Edward Stuart). He was defeated at the Battle of Culloden in 1746. Robert Burns was Scotland's national poet — not a rebel.</div>
+  </div>
+
+  <div class="flash-card">
+    <div class="flash-q bg-orange">In Scotland, which court handles minor vs serious criminal cases?</div>
+    <div class="flash-a"><strong>Justice of the Peace Court</strong> = minor offences. <strong>Sheriff Court</strong> = serious criminal cases. (In England: Magistrates' Court = minor, Crown Court = serious.)</div>
+  </div>
+
+  <div class="flash-card">
+    <div class="flash-q bg-dark">What is Skara Brae and where is it?</div>
+    <div class="flash-a"><strong>Skara Brae</strong> is the best-preserved prehistoric village in northern Europe. It is on <strong>Orkney, Scotland</strong> — not Northern Ireland, and nothing to do with the Normans.</div>
+  </div>
+
+  <div class="flash-card">
+    <div class="flash-q bg-red">How many members in each devolved assembly?</div>
+    <div class="flash-a"><strong>Wales (Senedd) = 60.</strong> Northern Ireland Assembly = 90. Scottish Parliament = 129. Remember: W–NI–S in ascending order: 60 – 90 – 129.</div>
+  </div>
+
+</div><!-- /flash-grid -->
+</div><!-- /flash-wrap -->
+
+<footer>
+  Life in the UK Test Study Guide &bull; Based on your practice test results &bull; Official handbook: Life in the United Kingdom (3rd Edition)
+</footer>
+
+</body>
+</html>
